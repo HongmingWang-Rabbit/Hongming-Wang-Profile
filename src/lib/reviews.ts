@@ -112,8 +112,8 @@ export const miraReview: ProductReview = {
     zh: "Mira（mira.pro）v0.0.902 深度实测评测与 2026 基准报告",
   },
   subtitle: {
-    en: "Independent 310-call benchmark of Mira (formerly Mirasim) across Claude Code, OpenAI Codex, and Google Antigravity — with 8 real walkthrough loops, cost-ledger receipts, two-proxy tradeoffs, Agent PM swarms, Plugin SDK audit, and a 9-tool 2026 comparison.",
-    zh: "基于 310 次真实调用的 Mira（原 Mirasim）深度评测，覆盖 Claude Code、OpenAI Codex 与 Google Antigravity——包含 8 段实录演示、真实成本账单、双代理取舍、Agent PM 编排、插件 SDK 审计及 9 款 2026 竞品横评。",
+    en: "Independent 310-call benchmark of Mira (formerly Mirasim) across Claude Code, OpenAI Codex, and Google Antigravity — with 8 real walkthrough loops, cost-ledger receipts, two-proxy tradeoffs, Agent PM swarms, Plugin SDK audit, and a 10-tool 2026 comparison.",
+    zh: "基于 310 次真实调用的 Mira（原 Mirasim）深度评测，覆盖 Claude Code、OpenAI Codex 与 Google Antigravity——包含 8 段实录演示、真实成本账单、双代理取舍、Agent PM 编排、插件 SDK 审计及 10 款 2026 竞品横评。",
   },
   summaryBlock: {
     en: "Mira (mira.pro, formerly Mirasim) is a local-first multiplayer AI agent workspace that wraps 11 unmodified native CLIs—including Claude Code, OpenAI Codex, and Google Antigravity—on plain local files and Git worktrees. In our 310-call December 2026 benchmark of v0.0.902, Mira scored 84/100, cutting $17.67 in retail API spend to 7.76 Mira Credits (2.28×–3.41× savings) at 92.5% peak cache hit, with real mid-session model switching, embedded Computer Use, blind /eval QA, and Agent Plugins 1.0 extensibility—offset by closed-source governance, a 5.5% observed relay error rate, and China/Macau geo-restrictions.",
@@ -562,6 +562,15 @@ export const miraReview: ProductReview = {
       startingCost: { en: "$0 local · $19 Plus · $10 packs (2–10×)", zh: "$0 本地 · $19 Plus · 积分包（2–10×）" },
       bestFit: { en: "Multi-model teams, lower credit bills, built-in QA & Space Apps", zh: "多模型团队、降低 API 成本、内置 QA 与空间应用" },
       highlight: true,
+    },
+    {
+      product: "Grok Bot (xAI)",
+      category: { en: "Cloud Computer Teammate", zh: "云端电脑 AI 队友" },
+      oss: { en: "No", zh: "闭源" },
+      models: { en: "Grok models (system-routed; Grok Build also runs in Mira)", zh: "Grok 模型（系统自动路由；Grok Build 也可在 Mira 内运行）" },
+      cloudMobile: { en: "Dedicated cloud PC (FS/browser) + Slack, Teams, Zoom", zh: "独立云电脑（文件/浏览器）+ Slack / Teams / Zoom" },
+      startingCost: { en: "$30/mo X Premium ($100 Super / $200 Ultra)", zh: "$30/月 X Premium（$100 Super / $200 Ultra）" },
+      bestFit: { en: "Zero-setup async bots answering in Slack, Teams, calls & X", zh: "开箱即用、常驻 Slack / Teams / 会议与 X 的异步云端 Bot" },
     },
     {
       product: "Orca",

@@ -125,7 +125,7 @@ export function MiraReviewDetail({ review, locale }: MiraReviewDetailProps) {
     { href: "#telemetry", label: isZh ? "310 次成本账单" : "310-Call Ledger" },
     { href: "#architecture", label: isZh ? "双代理 / 编排 / SDK" : "Proxy, Swarms & SDK" },
     { href: "#eval-pros-cons", label: isZh ? "优缺点与 /eval" : "Pros, Cons & /eval" },
-    { href: "#comparison", label: isZh ? "9 款竞品横评" : "9-Tool Matrix" },
+    { href: "#comparison", label: isZh ? "10 款竞品横评" : "10-Tool Matrix" },
     { href: "#faq", label: "FAQ" },
   ];
 
@@ -1150,8 +1150,8 @@ export function MiraReviewDetail({ review, locale }: MiraReviewDetailProps) {
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold mb-2">
               {isZh
-                ? "Mira vs 8 款主流 AI 编程工作台与 Agent 工具"
-                : "Mira vs 8 Leading AI Workspaces & Coding Agents (2026)"}
+                ? "Mira vs 9 款主流 AI 编程工作台与 Agent 工具"
+                : "Mira vs 9 Leading AI Workspaces & Coding Agents (2026)"}
             </h2>
             <p className="text-sm text-neutral-400 mb-5">
               {isZh
@@ -1262,8 +1262,8 @@ export function MiraReviewDetail({ review, locale }: MiraReviewDetailProps) {
               </h2>
               <p className="text-sm text-neutral-400 max-w-2xl">
                 {isZh
-                  ? "含完整矢量图表、实拍截图、双代理计费拆解、Agent PM 编排护栏、Plugin SDK 审计、9 款竞品对比与面向 AI Agent 的纯 Markdown 版本。"
-                  : "Includes vector cost charts, verified UI screenshots, two-proxy billing matrix, Agent PM swarm guardrails, Plugin SDK audit, 9-tool competitor table, and an agent-readable Markdown mirror."}
+                  ? "含完整矢量图表、实拍截图、双代理计费拆解、Agent PM 编排护栏、Plugin SDK 审计、10 款竞品对比与面向 AI Agent 的纯 Markdown 版本。"
+                  : "Includes vector cost charts, verified UI screenshots, two-proxy billing matrix, Agent PM swarm guardrails, Plugin SDK audit, 10-tool competitor table, and an agent-readable Markdown mirror."}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

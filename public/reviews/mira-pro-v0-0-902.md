@@ -88,11 +88,12 @@ Tested on our local Fern & Kiln pottery booking fixture across desktop (`1280×8
 
 *(Caveats: first `/eval` run stalled on a native macOS `<select>` dropdown popup; retry hit a ~2-minute dead-runtime browser tab lock before succeeding cleanly.)*
 
-## 9-Tool 2026 AI Workspace Comparison Matrix
+## 10-Tool 2026 AI Workspace Comparison Matrix
 
 | Product | Category | OSS? | Models / Agents | Cloud & Mobile | Starting Cost | Best Fit |
 |---|---|---|---|---|---|---|
 | **Mira (mira.pro)** | Multiplayer Agent Workspace | No (plain files) | 11 native CLIs + ACP (CC, Codex, Antigravity, Grok, Kimi, DSH+) | Linux ($49+) & Mac ($249) Cloud + iOS/iPad/Android | $0 local · $19 Plus · $10 packs (2–10×) | Multi-model teams, lower credit bills, built-in QA & Space Apps |
+| **Grok Bot (xAI)** | Cloud Computer Teammate | No | Grok models (system-routed; Grok Build also runs in Mira) | Dedicated cloud PC (FS/browser) + Slack, Teams, Zoom | $30/mo X Premium ($100 Super / $200 Ultra) | Zero-setup async bots answering in Slack, Teams, calls & X |
 | **Orca** | Worktree Agent IDE | MIT | Any CLI agent + scripted bots | Remote Orca Server / BYO VM + mobile | $0 (BYOS/API) | Open-source fans wanting heavy Git worktree & diff review IDE |
 | **T3 Code** | Thread Control Plane | MIT | CC, Codex, Antigravity, OpenCode, ACP | Self-hosted / T3 Connect + web/mobile | $0 (BYOS/API) | Minimalist solo devs wanting clean threads & zero markup |
 | **Conductor** | Mac Parallel Workspace | No | CC, Codex, Cursor, OpenCode, Antigravity | Firecracker Cloud Sandboxes (Mac-first) | Free Mac / Paid Cloud | Mac-only orgs standardizing on Firecracker cloud sandboxes |
