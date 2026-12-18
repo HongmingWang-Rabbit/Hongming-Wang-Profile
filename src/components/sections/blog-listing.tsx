@@ -14,7 +14,7 @@ import {
   getReadingTime,
   formatDate,
 } from "@/lib/blog";
-import { miraReview, getLocalized } from "@/lib/reviews";
+import { miraReview, getLocalized, formatReviewDate } from "@/lib/reviews";
 
 interface BlogListingClientProps {
   posts: BlogPost[];
@@ -75,7 +75,7 @@ export function BlogListingClient({ posts, locale }: BlogListingClientProps) {
               <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
                 <span className="inline-flex items-center gap-1.5 text-neutral-400 font-mono text-xs">
                   <FileText className="w-3.5 h-3.5 text-primary-400" />
-                  {formatDate(miraReview.datePublished, locale)} · {miraReview.version}
+                  {formatReviewDate(miraReview.datePublished, locale)} · {miraReview.version}
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium text-primary-400 group-hover:gap-2.5 transition-all">
                   {t.reviews.readFullReview}

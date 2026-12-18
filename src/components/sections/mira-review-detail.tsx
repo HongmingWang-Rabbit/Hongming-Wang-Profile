@@ -24,8 +24,7 @@ import { Navbar } from "@/components/ui/navbar";
 import { Footer } from "@/components/ui/footer";
 import type { Locale } from "@/i18n/config";
 import type { ProductReview, ReviewFeatureVideo } from "@/lib/reviews";
-import { getLocalized } from "@/lib/reviews";
-import { formatDate } from "@/lib/blog";
+import { getLocalized, formatReviewDate } from "@/lib/reviews";
 import { personalInfo } from "@/lib/constants";
 
 interface MiraReviewDetailProps {
@@ -172,7 +171,7 @@ export function MiraReviewDetail({ review, locale }: MiraReviewDetailProps) {
                 <Calendar className="w-3.5 h-3.5 text-primary-400" />
                 {isZh ? "评测更新：" : "Last updated: "}
                 <time dateTime={review.dateModified}>
-                  {formatDate(review.dateModified, locale)}
+                  {formatReviewDate(review.dateModified, locale)}
                 </time>
               </span>
             </div>

@@ -7,8 +7,7 @@ import { Footer } from "@/components/ui/footer";
 import { useDictionary } from "@/i18n/dictionary-provider";
 import type { Locale } from "@/i18n/config";
 import type { ProductReview } from "@/lib/reviews";
-import { getLocalized } from "@/lib/reviews";
-import { formatDate } from "@/lib/blog";
+import { getLocalized, formatReviewDate } from "@/lib/reviews";
 
 interface ReviewsListingClientProps {
   reviews: ProductReview[];
@@ -80,7 +79,7 @@ export function ReviewsListingClient({
                         </span>
                         <span className="ml-auto flex items-center gap-1.5 text-xs text-neutral-500 font-mono">
                           <Calendar className="w-3.5 h-3.5" />
-                          {formatDate(review.datePublished, locale)}
+                          {formatReviewDate(review.datePublished, locale)}
                         </span>
                       </div>
 

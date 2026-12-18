@@ -137,11 +137,6 @@ export const miraReview: ProductReview = {
   mediaBaseUrl: "/reviews/mira-pro-v0-0-902/media",
   kpis: [
     {
-      value: "84 / 100",
-      label: { en: "Weighted Score", zh: "综合评分" },
-      accent: true,
-    },
-    {
       value: "310 Calls",
       label: { en: "305 Relay · 5 Direct", zh: "305 中转 · 5 直连" },
     },
@@ -153,6 +148,11 @@ export const miraReview: ProductReview = {
     {
       value: "92.5%",
       label: { en: "Peak Prompt Cache Hit", zh: "峰值缓存命中率" },
+    },
+    {
+      value: "6 Defects",
+      label: { en: "Caught Blind by /eval", zh: "/eval 盲测抓出缺陷" },
+      accent: true,
     },
   ],
   scorecard: [
@@ -736,4 +736,15 @@ export function getAllReviewSlugs(): string[] {
 
 export function getLocalized(text: LocalizedText, locale: Locale): string {
   return text[locale] ?? text.en;
+}
+
+export function formatReviewDate(dateString: string, locale: Locale): string {
+  const [y, m, d] = dateString.split("-").map(Number);
+  const date = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+  return date.toLocaleDateString(locale === "zh" ? "zh-CN" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 }
