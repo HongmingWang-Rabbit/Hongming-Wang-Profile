@@ -29,15 +29,17 @@ Mira (mira.pro, formerly Mirasim) is a local-first multiplayer AI agent workspac
 
 ## Weighted 100-Point Technical Scorecard (84 / 100)
 
-| Dimension | Score | Evidence Summary |
-|---|---:|---|
-| 1. Multi-Agent Orchestration & Throughput | 18 / 20 | 11 native CLIs, mid-session swap, Git worktrees, Mira Bot, `/goal` |
-| 2. Real Economics & Credit Telemetry | 13 / 15 | 2.28×–3.41× verified savings, 92.5% cache hit, 5.5% non-200 relay errors |
-| 3. Unique Platform Superpowers | 13 / 15 | Embedded Computer Use with Take over, blind `/eval` QA, Library Docs, 35-platform Live Social Data |
-| 4. Multiplayer, Cloud, Mobile & Extensibility | 13 / 15 | Linux/Mac Cloud Spaces, iOS/iPad Remote Desktop, Agent Plugins 1.0, Open ACP, `mirasim ui-cli` |
-| 5. Security, Privacy & Enterprise Controls | 12 / 15 | Plain local files, macOS Seatbelt / Linux bwrap sandbox, AWS STS negative-control deny tests |
-| 6. UX Ergonomics & Learning Curve | 8 / 10 | Power-dense multi-pane UI; steeper onboarding than minimalist T3 Code |
-| 7. Openness, Portability & Risk Durability | 7 / 10 | Closed-source client + mandatory login, CN/MO geo-block, limited-time 10× Codex rate |
+| Dimension | Score | Points Gained | Points Lost |
+|---|---:|---|---|
+| 1. Multi-Agent Orchestration & Throughput | 18 / 20 | +4 (11 native CLIs + ACP), +4 (mid-session swap), +4 (4 parallel Git worktrees + live Steer), +3 (Mira Bot dispatch + Agent PM `Can call` + loop breakers), +3 (`/goal` lifecycle & 53s blind bugfix) | -1 (`read_session` 2 KB cap), -1 (Codex rewind asymmetry, disabled-assistant fallback, no Windows Goal boards) |
+| 2. Real Economics & Credit Telemetry | 13 / 15 | +5 (2.28×–3.41× verified savings across 310 calls), +3 (92.5% peak cache hit), +3 ($0 local markup & zero silent fallback), +2 (per-call local CSV ledger) | -1 (5.5% observed non-200 relay error rate), -1 (temporary 10× promo & credits-only discount boundary) |
+| 3. Unique Platform Superpowers | 13 / 15 | +5 (embedded Computer Use + Take over, 54s form fill), +4 (blind `/eval` caught 2 seeded + 4 organic defects), +2 (Library Docs & tables), +2 (35-platform Live Social Data & Space Apps) | -1 (`/eval` `<select>` stall & ~2m dead-runtime tab lock; off by default), -1 (Social Data catalog overflow & In-Space gateway missing Claude) |
+| 4. Multiplayer, Cloud, Mobile & Extensibility | 13 / 15 | +4 (Linux/Mac Cloud Spaces & 10-PC Space Network), +3 (native iOS/iPad/Android + Remote Desktop), +3 (Agent Plugins 1.0 + Web SDK), +3 (`ui-cli` JSON control plane + multi-account Auto failover) | -1 (gradual plugin UI rollout & no third-party Assistant Market upload), -1 (Cloud expiry wipe 7d/3d, sleeping-laptop drop, no shared cross-host FS) |
+| 5. Security, Privacy & Enterprise Controls | 12 / 15 | +4 (`relay.mode=local` strict boundary + kill switches), +4 (macOS Seatbelt / Linux bwrap per-workspace sandboxing), +4 (zero-stored-cred Git + AWS STS 3 negative-control deny tests) | -1 (closed-source binary + mandatory login), -1 (host workspace & global MCP auto-exposure hazard), -1 (no Windows sandboxing & root cloud key caveat) |
+| 6. UX Ergonomics & Learning Curve | 8 / 10 | +3 (power multi-pane UI + Classic toggle), +3 (Assistant Work Items triage + 1–4 choice cards), +2 (turn-level actions + live quota popover) | -1 (high visual density vs minimalist T3 Code), -1 (upstream stall silence & unconfigured MCP warning noise) |
+| 7. Openness, Portability & Risk Durability | 7 / 10 | +4 (zero repo lock-in & native CLI resume), +3 (open MCP/ACP/Agent Plugins 1.0 + 110+ releases & 72h refund policy) | -1 (proprietary license & login gate), -1 (mainland China & Macau geo-block), -1 (temporary 10× rate & early-platform durability risk) |
+
+**Rubric Audit:** `+84` points gained − `16` points deducted = **84 / 100**.
 
 ## 310-Call Measured Cost, Cache & Speed Ledger
 

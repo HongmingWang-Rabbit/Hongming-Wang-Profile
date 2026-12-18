@@ -19,6 +19,9 @@ import {
   Puzzle,
   Sparkles,
   Award,
+  ChevronDown,
+  PlusCircle,
+  MinusCircle,
 } from "lucide-react";
 import { Navbar } from "@/components/ui/navbar";
 import { Footer } from "@/components/ui/footer";
@@ -63,7 +66,28 @@ export function MiraReviewDetail({ review, locale }: MiraReviewDetailProps) {
   const isZh = locale === "zh";
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
   const [modalFeature, setModalFeature] = useState<ReviewFeatureVideo | null>(null);
+  const [openAxes, setOpenAxes] = useState<Record<string, boolean>>({});
   const modalVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  const allAxesOpen =
+    review.scorecard.length > 0 &&
+    review.scorecard.every((axis) => Boolean(openAxes[axis.id]));
+
+  const toggleAxis = (id: string) => {
+    setOpenAxes((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleAllAxes = () => {
+    if (allAxesOpen) {
+      setOpenAxes({});
+    } else {
+      const next: Record<string, boolean> = {};
+      review.scorecard.forEach((a) => {
+        next[a.id] = true;
+      });
+      setOpenAxes(next);
+    }
+  };
 
   // Auto-play visible muted video loops cleanly
   useEffect(() => {
@@ -342,7 +366,7 @@ export function MiraReviewDetail({ review, locale }: MiraReviewDetailProps) {
               </div>
 
               <div className="lg:col-span-7 card p-6 sm:p-7">
-                <div className="flex items-center justify-between gap-2 mb-5">
+                <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                   <div>
                     <div className="text-xs font-mono uppercase tracking-widest text-primary-400 mb-1">
                       {isZh ? "七维量化评分表" : "WEIGHTED 100-POINT SCORECARD"}
@@ -352,35 +376,171 @@ export function MiraReviewDetail({ review, locale }: MiraReviewDetailProps) {
                         ? "分项得分明细（总分 84 / 100）"
                         : "Dimension Breakdown (84 / 100 Total)"}
                     </h3>
+                    <p className="text-xs text-neutral-400 mt-1">
+                      {isZh
+                        ? "点击任意维度展开逐分加分项与扣分证据（+84 得分 / -16 扣分）"
+                        : "Click any dimension to inspect every single point gained & lost (+84 gained / -16 lost)"}
+                    </p>
                   </div>
-                  <span className="font-mono text-sm px-3 py-1 rounded-full bg-primary-500/10 text-primary-400 border border-primary-500/20">
-                    v0.0.902
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={toggleAllAxes}
+                      className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-dark-bg border border-dark-border text-neutral-300 hover:border-primary-500 hover:text-primary-400 transition-colors"
+                    >
+                      {allAxesOpen
+                        ? isZh
+                          ? "收起全部"
+                          : "Collapse all"
+                        : isZh
+                          ? `展开全部 (${review.scorecard.length})`
+                          : `Expand all (${review.scorecard.length})`}
+                    </button>
+                    <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-primary-500/10 text-primary-400 border border-primary-500/20">
+                      {review.version}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {review.scorecard.map((axis) => {
                     const pct = Math.round((axis.score / axis.max) * 100);
+                    const lostPts = axis.max - axis.score;
+                    const isOpen = Boolean(openAxes[axis.id]);
+                    const panelId = `scorecard-panel-${axis.id}`;
+
                     return (
-                      <div key={axis.label.en}>
-                        <div className="flex items-baseline justify-between gap-3 mb-1">
-                          <div>
-                            <div className="text-sm font-semibold text-neutral-100">
-                              {getLocalized(axis.label, locale)}
+                      <div
+                        key={axis.id}
+                        className={`rounded-xl border transition-colors ${
+                          isOpen
+                            ? "bg-dark-bg/90 border-primary-500/45"
+                            : "bg-dark-bg/50 border-dark-border hover:border-neutral-700"
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleAxis(axis.id)}
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          className="w-full text-left p-3.5 sm:p-4 focus:outline-none"
+                        >
+                          <div className="flex items-start justify-between gap-3 mb-2">
+                            <div className="min-w-0">
+                              <div className="text-sm font-semibold text-neutral-100 leading-snug">
+                                {getLocalized(axis.label, locale)}
+                              </div>
+                              <div className="text-xs text-neutral-400 mt-0.5">
+                                {getLocalized(axis.detail, locale)}
+                              </div>
                             </div>
-                            <div className="text-xs text-neutral-400">
-                              {getLocalized(axis.detail, locale)}
+                            <div className="flex items-center gap-2 shrink-0">
+                              <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 font-mono text-[11px] text-emerald-400">
+                                +{axis.score}
+                              </span>
+                              <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-rose-500/10 border border-rose-500/20 font-mono text-[11px] text-rose-400">
+                                -{lostPts}
+                              </span>
+                              <span className="font-mono text-sm font-bold text-neutral-100">
+                                {axis.score} / {axis.max}
+                              </span>
+                              <ChevronDown
+                                className={`w-4 h-4 text-neutral-400 transition-transform duration-200 ${
+                                  isOpen ? "rotate-180 text-primary-400" : ""
+                                }`}
+                              />
                             </div>
                           </div>
-                          <span className="font-mono text-sm font-bold text-neutral-100 shrink-0">
-                            {axis.score} / {axis.max}
-                          </span>
-                        </div>
-                        <div className="h-2 w-full rounded-full bg-dark-bg border border-dark-border overflow-hidden">
-                          <div
-                            className={`h-full rounded-full ${barToneClass(axis.tone)}`}
-                            style={{ width: `${pct}%` }}
-                          />
+                          <div className="h-2 w-full rounded-full bg-dark-card border border-dark-border overflow-hidden">
+                            <div
+                              className={`h-full rounded-full ${barToneClass(axis.tone)}`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </button>
+
+                        {/* Always mounted in SSR HTML for SEO/GEO extractability; smoothly animated via CSS grid-rows */}
+                        <div
+                          id={panelId}
+                          className={`grid transition-all duration-300 ease-out ${
+                            isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                          }`}
+                        >
+                          <div className="overflow-hidden">
+                            <div className="px-3.5 sm:px-4 pb-4 pt-2 border-t border-dark-border/70">
+                              <div className="grid sm:grid-cols-2 gap-3">
+                                {/* Points Gained */}
+                                <div className="rounded-lg bg-emerald-500/[0.04] border border-emerald-500/20 p-3">
+                                  <div className="flex items-center justify-between gap-2 mb-2">
+                                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+                                      <PlusCircle className="w-3.5 h-3.5" />
+                                      {isZh ? "得分细项" : "Points Gained"}
+                                    </span>
+                                    <span className="font-mono text-xs font-bold text-emerald-400">
+                                      +{axis.score} {isZh ? "分" : "pts"}
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-2">
+                                    {axis.gained.map((item) => (
+                                      <li key={item.title.en} className="text-xs leading-relaxed">
+                                        <div className="flex items-start gap-2">
+                                          <span className="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold">
+                                            +{item.pts}
+                                          </span>
+                                          <div>
+                                            <div className="font-semibold text-neutral-100">
+                                              {getLocalized(item.title, locale)}
+                                            </div>
+                                            <div className="text-neutral-400 mt-0.5">
+                                              {getLocalized(item.evidence, locale)}
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+
+                                {/* Points Lost */}
+                                <div className="rounded-lg bg-rose-500/[0.04] border border-rose-500/20 p-3">
+                                  <div className="flex items-center justify-between gap-2 mb-2">
+                                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-rose-400">
+                                      <MinusCircle className="w-3.5 h-3.5" />
+                                      {isZh ? "扣分细项" : "Points Lost"}
+                                    </span>
+                                    <span className="font-mono text-xs font-bold text-rose-400">
+                                      -{lostPts} {isZh ? "分" : "pts"}
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-2">
+                                    {axis.lost.map((item) => (
+                                      <li key={item.title.en} className="text-xs leading-relaxed">
+                                        <div className="flex items-start gap-2">
+                                          <span className="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 font-mono text-[11px] font-bold">
+                                            -{item.pts}
+                                          </span>
+                                          <div>
+                                            <div className="font-semibold text-neutral-100">
+                                              {getLocalized(item.title, locale)}
+                                            </div>
+                                            <div className="text-neutral-400 mt-0.5">
+                                              {getLocalized(item.evidence, locale)}
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              </div>
+
+                              <div className="mt-2.5 flex items-center justify-end font-mono text-[11px] text-neutral-400">
+                                {isZh
+                                  ? `本项核算：满分 ${axis.max} − 扣分 ${lostPts} = 实得 ${axis.score} / ${axis.max} 分`
+                                  : `Rubric audit: ${axis.max} max − ${lostPts} deducted = ${axis.score} / ${axis.max} pts`}
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     );
