@@ -1,7 +1,7 @@
 ---
 title: "Mira (mira.pro) v0.0.902 Hands-On Product Review & 2026 Benchmark"
 author: "Hongming Wang"
-author_role: "Co-founder & CTO, Molecules AI"
+author_role: "Co-founder & CTO, Enter OS"
 canonical_url: "https://www.wanghongming.xyz/en/reviews/mira-pro-v0-0-902"
 zh_url: "https://www.wanghongming.xyz/zh/reviews/mira-pro-v0-0-902"
 pdf_url: "https://www.wanghongming.xyz/reviews/mira-pro-v0-0-902/Mira_Pro_v0.0.902_Product_Review.pdf"
@@ -16,7 +16,7 @@ verdict: "Strong Buy for Multi-Model Teams"
 
 # Mira (mira.pro) v0.0.902 Hands-On Product Review & 2026 Benchmark
 
-**Author:** Hongming Wang (Co-founder & CTO, Molecules AI · https://www.wanghongming.xyz)  
+**Author:** Hongming Wang (Co-founder & CTO, Enter OS · https://www.wanghongming.xyz)  
 **Build Tested:** Mira v0.0.902 (macOS ARM64) · **Last Updated:** December 18, 2026  
 **Overall Score:** **84 / 100** (Strong Buy for Multi-Model Teams)  
 **Interactive Version (with 8 real video loops):** https://www.wanghongming.xyz/en/reviews/mira-pro-v0-0-902  

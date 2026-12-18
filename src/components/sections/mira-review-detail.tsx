@@ -239,7 +239,7 @@ export function MiraReviewDetail({ review, locale }: MiraReviewDetailProps) {
                     </Link>
                     <span className="text-neutral-500">
                       {" "}
-                      ({isZh ? "Molecules AI 联合创始人兼 CTO" : "Co-founder & CTO, Molecules AI"})
+                      ({isZh ? "Enter OS 联合创始人兼 CTO" : "Co-founder & CTO, Enter OS"})
                     </span>
                   </span>
                   <span className="text-neutral-600">·</span>

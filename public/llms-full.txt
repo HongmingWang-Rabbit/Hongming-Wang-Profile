@@ -7,7 +7,7 @@ LinkedIn: https://www.linkedin.com/in/hongming-wang-tech/
 Location: Vancouver, BC, Canada
 
 ## About Hongming Wang
-Hongming Wang is a Full-Stack Engineer, AI Agent Systems Architect, and Co-founder & CTO of Molecules AI (1st place, NVIDIA DGX Spark Hackathon China 2026). With 4+ years of production engineering experience across React, Next.js, TypeScript, Go, Python, PostgreSQL, and multi-chain Web3/DeFi ($90M+ trading volume, 53K+ active users, 1.9M+ trades at Honeypot Finance), he builds multi-agent operating systems and publishes receipt-backed hands-on benchmarks of developer AI platforms.
+Hongming Wang is a Full-Stack Engineer, AI Agent Systems Architect, and Co-founder & CTO of Enter OS (1st place, NVIDIA DGX Spark Hackathon China 2026). With 4+ years of production engineering experience across React, Next.js, TypeScript, Go, Python, PostgreSQL, and multi-chain Web3/DeFi ($90M+ trading volume, 53K+ active users, 1.9M+ trades at Honeypot Finance), he builds multi-agent operating systems and publishes receipt-backed hands-on benchmarks of developer AI platforms.
 
 ## Featured Projects
 - **Molecules AI** (https://www.moleculesai.app): Operating system for AI agent organizations — visual org-chart topology, A2A JSON-RPC protocol, three-tier memory, runtime portability across Claude Code, Hermes, OpenClaw, LangGraph, CrewAI, and AutoGen. 1st place, NVIDIA DGX Spark Hackathon (China, 2026).

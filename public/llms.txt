@@ -1,6 +1,6 @@
 # Hongming Wang (wanghongming.xyz)
 
-> Full-Stack Engineer, AI Agent Systems Architect, and Co-founder & CTO of Molecules AI (Vancouver, Canada). Builds multi-agent orchestration infrastructure, production DeFi systems ($90M+ trading volume, 53K+ users), multi-tenant SaaS, and publishes receipt-backed hands-on benchmarks of AI coding agents and developer workspaces.
+> Full-Stack Engineer, AI Agent Systems Architect, and Co-founder & CTO of Enter OS (Vancouver, Canada). Builds multi-agent orchestration infrastructure, production DeFi systems ($90M+ trading volume, 53K+ users), multi-tenant SaaS, and publishes receipt-backed hands-on benchmarks of AI coding agents and developer workspaces.
 
 ## Featured Independent Product Reviews
 - [Mira (mira.pro) v0.0.902 Hands-On Product Review & 2026 Benchmark (EN)](https://www.wanghongming.xyz/en/reviews/mira-pro-v0-0-902): 84/100 weighted verdict across 310 real metered API calls (Claude Code Opus 5.5, OpenAI Codex GPT-6.3 Astra, Google Antigravity Gemini 4), 8 silent walkthrough videos, 2.28x–3.41x credit ledger, two-proxy privacy/billing matrix, Agent PM swarm guardrails, Cross-Machine Space Network, Agent Plugins 1.0 SDK audit, and 10-tool comparison (Grok Bot, Orca, T3 Code, Conductor, Cursor, Antigravity, OpenClaw, Devin).

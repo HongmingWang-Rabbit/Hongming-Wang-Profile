@@ -136,7 +136,7 @@ function generateReviewJsonLd(review: ProductReview, locale: Locale) {
       "@id": `${baseUrl}/#person`,
       name: personalInfo.name,
       url: baseUrl,
-      jobTitle: "Co-founder & CTO, Molecules AI",
+      jobTitle: "Co-founder & CTO, Enter OS",
     },
     publisher: {
       "@type": "Person",
