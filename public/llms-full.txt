@@ -1,0 +1,44 @@
+# Hongming Wang — Full Profile & Technical Reviews (llms-full.txt)
+
+Canonical Site: https://www.wanghongming.xyz
+Sitemap: https://www.wanghongming.xyz/sitemap.xml
+GitHub: https://github.com/HongmingWang-Rabbit
+LinkedIn: https://www.linkedin.com/in/hongming-wang-tech/
+Location: Vancouver, BC, Canada
+
+## About Hongming Wang
+Hongming Wang is a Full-Stack Engineer, AI Agent Systems Architect, and Co-founder & CTO of Molecules AI (1st place, NVIDIA DGX Spark Hackathon China 2026). With 4+ years of production engineering experience across React, Next.js, TypeScript, Go, Python, PostgreSQL, and multi-chain Web3/DeFi ($90M+ trading volume, 53K+ active users, 1.9M+ trades at Honeypot Finance), he builds multi-agent operating systems and publishes receipt-backed hands-on benchmarks of developer AI platforms.
+
+## Featured Projects
+- **Molecules AI** (https://www.moleculesai.app): Operating system for AI agent organizations — visual org-chart topology, A2A JSON-RPC protocol, three-tier memory, runtime portability across Claude Code, Hermes, OpenClaw, LangGraph, CrewAI, and AutoGen. 1st place, NVIDIA DGX Spark Hackathon (China, 2026).
+- **PlotEngine** (https://plot-engine.com): Cross-platform AI writing assistant for fiction writers (Flutter, Dart, entity recognition, EN/ZH/FR).
+- **Personal Skill Map** (https://personalskillmap.com): AI career development platform with React Flow skill trees, GPT-4o vision resume ingestion, 10-locale i18n, and Stripe credits.
+- **Point System SaaS** (https://point-system-monorepo-saas-web.vercel.app): Multi-tenant append-only rewards ledger with isolated PostgreSQL databases per tenant.
+
+---
+
+## Product Review: Mira (mira.pro) v0.0.902 Hands-On Benchmark (Dec 18, 2026)
+
+- Canonical EN URL: https://www.wanghongming.xyz/en/reviews/mira-pro-v0-0-902
+- Canonical ZH URL: https://www.wanghongming.xyz/zh/reviews/mira-pro-v0-0-902
+- Standalone Markdown: https://www.wanghongming.xyz/reviews/mira-pro-v0-0-902.md
+- 11-Page PDF Report: https://www.wanghongming.xyz/reviews/mira-pro-v0-0-902/Mira_Pro_v0.0.902_Product_Review.pdf
+- Raw 310-Call Telemetry CSV: https://www.wanghongming.xyz/reviews/mira-pro-v0-0-902/full_eval_batch1_2.csv
+
+### Verdict (84 / 100 — Strong Buy for Multi-Model Teams)
+Mira (mira.pro, formerly Mirasim) v0.0.902 wraps 11 unmodified native CLIs (Claude Code, OpenAI Codex, Google Antigravity, Grok Build, Kimi Code, DeepSeek Harness, OpenCode, Qwen Code, ZCode, Pi, CodeBuddy Code + custom ACP) on plain local files and Git worktrees. Across 310 metered calls (305 via `relay.mirasim.ai` Personal credit, 5 direct on own accounts), retail API list spend of **$17.674** cost **7.763 Mira Credits** (~$5.18 with Personal Plus +50% pack bonus = **2.28×–3.41× savings**) with **92.5% peak prompt cache hit** on both Opus 5.5 and GPT-6.3 Astra, and **17/310 (5.5%)** non-200 relay errors.
+
+### Verified Telemetry Summary (Dec 18, 2026)
+- Claude Code Opus 5.5 (high): 181 calls, 13 errors (7.2%), 92.5% cache hit, 65.9 tok/s, $14.623 retail → 7.311 cr (2.0×)
+- Claude Code Opus 5.5 (medium): 8 calls, 0 errors, 7.3% cache hit, 29.5 tok/s, $0.077 retail → 0.039 cr (2.0×)
+- Codex GPT-6.3 Astra (low): 114 calls, 4 errors (3.5%), 92.5% cache hit, 28.0 tok/s, $2.697 retail → 0.270 cr (10.0× limited-time)
+- Codex GPT-6.1 Sol (low): 6 calls, 0 errors, 80.3% cache hit, 33.1 tok/s, $0.149 retail → 0.015 cr (10.0× limited-time)
+- Antigravity Gemini 4 Neon: 1 call, 0 errors, 0.0% cache hit, 125.5 tok/s, $0.129 retail → $0 Mira credits (direct own account)
+
+### Key Architectural Findings
+1. **Two-Proxy Architecture & Billing Clarity:** `127.0.0.1` loopback proxy handles local telemetry and mid-session swaps; `relay.mode=local` sends traffic direct to Anthropic/OpenAI/Google/Ollama at $0 Mira credits (no 2×–10× multiplier on own subscriptions), while `relay.mode=cloud` routes via `relay.mirasim.ai` on Mira Credits (2×–10× vs retail API). Best practice: default to `relay.mode=local` for private repos and flip individual sessions to `Personal credit` for 5h-cap overflow or non-sensitive 10× Codex bursts.
+2. **Agent PM Swarms & Hard Guardrails:** Visual `Can call` delegation graph under Members (v0.0.787+), dynamic `start_session` spawning, Goal Room DAG (`/goal`), `30`-msg burst / `1` msg per `2s`, `30s` dedup, hard `24-hop` limit, `12`-msg/`5`-min ping-pong breaker, `2 KB` `read_session` / `8 KB` `send_session_message` caps, human-gated Git merges.
+3. **Cross-Machine Mesh (Space Network):** Personal Plus ($19/mo) links up to 10 own PCs; Space Plus ($19/space/mo) & Cloud Spaces ($49–$249/mo) link team hosts via E2EE relay (`list_sessions(all)`). Requires awake hosts, explicit `@session` opt-in, Git sync (no shared filesystem), and is unavailable in mainland China & Macau.
+4. **Extensibility & Plugin SDK:** Agent Plugins 1.0 (`extensions["pro.mira"]` + `window.space` SDK, `mirasim-publish plugin check|dev|pack|submit`, public GitHub `mira-plugin` topic), Public Web SDK (`mirasim.ai/sdk/v1.js`), Open ACP custom agents (`ui-cli agent custom-save`), and scriptable declarative team setup via `mirasim ui-cli` (Assistant Market has no third-party self-serve upload yet).
+5. **Blind `/eval` Receipt:** Caught 2 deliberately seeded bugs (mobile `display: none` Submit button + misleading "time already taken" empty-form error) plus 4 organic UX defects without reading source, with honest browser friction noted (`<select>` popup stall and ~2-min dead-runtime tab lock).
+6. **9-Tool 2026 Comparison:** Benchmarked against Orca (MIT), T3 Code (MIT), Conductor, Claude Code / Codex CLI, Google Antigravity, Cursor, OpenClaw (MIT), and Devin / Cowork / Manus.

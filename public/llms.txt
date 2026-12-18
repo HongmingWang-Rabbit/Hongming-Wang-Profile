@@ -1,0 +1,26 @@
+# Hongming Wang (wanghongming.xyz)
+
+> Full-Stack Engineer, AI Agent Systems Architect, and Co-founder & CTO of Molecules AI (Vancouver, Canada). Builds multi-agent orchestration infrastructure, production DeFi systems ($90M+ trading volume, 53K+ users), multi-tenant SaaS, and publishes receipt-backed hands-on benchmarks of AI coding agents and developer workspaces.
+
+## Featured Independent Product Reviews
+- [Mira (mira.pro) v0.0.902 Hands-On Product Review & 2026 Benchmark (EN)](https://www.wanghongming.xyz/en/reviews/mira-pro-v0-0-902): 84/100 weighted verdict across 310 real metered API calls (Claude Code Opus 5.5, OpenAI Codex GPT-6.3 Astra, Google Antigravity Gemini 4), 8 silent walkthrough videos, 2.28x–3.41x credit ledger, two-proxy privacy/billing matrix, Agent PM swarm guardrails, Cross-Machine Space Network, Agent Plugins 1.0 SDK audit, and 9-tool comparison (Orca, T3 Code, Conductor, Cursor, Antigravity, OpenClaw, Devin).
+- [Mira（mira.pro）v0.0.902 深度实测评测与 2026 基准报告 (ZH)](https://www.wanghongming.xyz/zh/reviews/mira-pro-v0-0-902): Full Chinese edition of the 310-call Mira v0.0.902 benchmark.
+- [Mira v0.0.902 Review — Markdown Mirror](https://www.wanghongming.xyz/reviews/mira-pro-v0-0-902.md): Complete machine-readable Markdown version of the review with all tables, data, and FAQs.
+- [Mira v0.0.902 Review — 11-Page PDF](https://www.wanghongming.xyz/reviews/mira-pro-v0-0-902/Mira_Pro_v0.0.902_Product_Review.pdf): Publication-grade 11-page PDF report.
+- [Mira v0.0.902 — 310-Call Telemetry CSV](https://www.wanghongming.xyz/reviews/mira-pro-v0-0-902/full_eval_batch1_2.csv): Raw per-call cost, cache-hit, error, and speed ledger.
+
+## Portfolio & Sections
+- [Home (EN)](https://www.wanghongming.xyz/en): Biography, work experience, projects, skills, and contact.
+- [Home (ZH)](https://www.wanghongming.xyz/zh): Chinese portfolio homepage.
+- [Product Reviews Index](https://www.wanghongming.xyz/en/reviews): Receipt-backed engineering reviews of AI developer tools.
+- [Blog (EN)](https://www.wanghongming.xyz/en/blog): Technical essays on AI agents, blast radius security, multi-provider engineering teams, and loop engineering.
+- [Blog (ZH)](https://www.wanghongming.xyz/zh/blog): Chinese editions of all engineering essays.
+- [Projects — Molecules AI](https://www.wanghongming.xyz/en/projects/molecules-ai): Operating system for AI agent organizations (1st place, NVIDIA DGX Spark Hackathon China 2026).
+
+## Selected Blog Articles
+- [An AI Wiped a Production Database in 9 Seconds. Don't Blame the AI.](https://www.wanghongming.xyz/en/blog/nine-seconds-to-wipe-a-database)
+- [AI Is Just a Hack. So Was Newton.](https://www.wanghongming.xyz/en/blog/ai-is-just-a-hack)
+
+## Full Context for AI Agents
+- [Full Plain-Text Knowledge File (llms-full.txt)](https://www.wanghongming.xyz/llms-full.txt)
+- [Sitemap](https://www.wanghongming.xyz/sitemap.xml)

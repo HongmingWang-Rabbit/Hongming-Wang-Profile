@@ -155,7 +155,13 @@ function generateJsonLd(locale: string, dict: Awaited<ReturnType<typeof getDicti
       "@type": "EducationalOrganization",
       name: "British Columbia Institute of Technology (BCIT)",
     },
-    knowsAbout: dict.seo.jsonLd.knowsAbout.split(", "),
+    knowsAbout: [
+      ...dict.seo.jsonLd.knowsAbout.split(", "),
+      "AI Agent Orchestration",
+      "Multi-Agent Systems",
+      "LLM Infrastructure",
+      "Developer Tools Evaluation",
+    ],
     sameAs: [
       personalInfo.github,
       personalInfo.linkedin,
@@ -227,6 +233,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context" />
         {/* JSON-LD Structured Data */}
         {jsonLdSchemas.map((schema, i) => (
           <script

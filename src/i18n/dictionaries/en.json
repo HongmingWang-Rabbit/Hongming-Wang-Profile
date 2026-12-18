@@ -10,6 +10,7 @@
     "projects": "Projects",
     "contact": "Contact",
     "blog": "Blog",
+    "reviews": "Reviews",
     "media": "Media"
   },
   "hero": {
@@ -193,6 +194,14 @@
     "visitChannel": "Visit my channel",
     "watchOnYoutube": "Watch on YouTube",
     "play": "Play video"
+  },
+  "reviews": {
+    "title": "Product",
+    "titleHighlight": "Reviews",
+    "subtitle": "Receipt-backed hands-on benchmarks of AI coding agents, developer workspaces, and engineering tools — complete with real cost ledgers, footage, and honest tradeoffs.",
+    "readFullReview": "Read Full Review",
+    "downloadPdf": "11-Page PDF",
+    "featuredBadge": "Featured Product Review"
   },
   "blog": {
     "title": "Blog",

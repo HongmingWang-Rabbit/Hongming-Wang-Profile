@@ -10,6 +10,7 @@
     "projects": "项目作品",
     "contact": "联系我",
     "blog": "博客",
+    "reviews": "评测",
     "media": "影音"
   },
   "hero": {
@@ -193,6 +194,14 @@
     "visitChannel": "访问我的频道",
     "watchOnYoutube": "在 YouTube 观看",
     "play": "播放视频"
+  },
+  "reviews": {
+    "title": "产品",
+    "titleHighlight": "深度评测",
+    "subtitle": "基于真实调用账单、实拍录屏与架构拆解的 AI 编程工具与开发者工作台一手评测——不吹不黑，附原始数据与诚实短板。",
+    "readFullReview": "查看完整评测",
+    "downloadPdf": "11 页 PDF",
+    "featuredBadge": "精选深度产品评测"
   },
   "blog": {
     "title": "博客",

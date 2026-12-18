@@ -23,6 +23,7 @@ export function Footer() {
     { name: t.nav.experience, href: "#experience" },
     { name: t.nav.projects, href: "#projects" },
     { name: t.nav.contact, href: "#contact" },
+    { name: t.nav.reviews, href: `/${locale}/reviews` },
     { name: t.nav.blog, href: `/${locale}/blog` },
     { name: t.nav.media, href: `/${locale}/media` },
   ];
@@ -102,6 +103,21 @@ export function Footer() {
             <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
               {personalInfo.email}
             </p>
+            <div className="mt-3 flex items-center gap-3 text-xs font-mono text-neutral-500">
+              <a
+                href="/llms.txt"
+                className="hover:text-primary-400 transition-colors"
+              >
+                llms.txt
+              </a>
+              <span>·</span>
+              <a
+                href="/sitemap.xml"
+                className="hover:text-primary-400 transition-colors"
+              >
+                sitemap.xml
+              </a>
+            </div>
           </div>
         </div>
 
