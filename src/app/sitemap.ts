@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { getAllPosts } from "@/lib/blog";
 import { getAllProjects } from "@/lib/projects";
-import { getAllReviews } from "@/lib/reviews";
+import { getUnprotectedReviews } from "@/lib/reviews";
 import { siteConfig } from "@/lib/constants";
 
 const baseUrl = siteConfig.url;
@@ -91,8 +91,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  // Individual Product Review pages
-  const reviews = getAllReviews();
+  // Individual Product Review pages (exclude password-protected reviews)
+  const reviews = getUnprotectedReviews();
   const reviewEntries = reviews.flatMap((review) =>
     locales.map((locale) => ({
       url: `${baseUrl}/${locale}/reviews/${review.slug}`,

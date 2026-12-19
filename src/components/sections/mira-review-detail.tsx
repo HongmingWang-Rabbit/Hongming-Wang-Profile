@@ -26,8 +26,8 @@ import {
 import { Navbar } from "@/components/ui/navbar";
 import { Footer } from "@/components/ui/footer";
 import type { Locale } from "@/i18n/config";
-import type { ProductReview, ReviewFeatureVideo } from "@/lib/reviews";
-import { getLocalized, formatReviewDate } from "@/lib/reviews";
+import type { ProductReview, ReviewFeatureVideo } from "@/lib/review-types";
+import { getLocalized, formatReviewDate } from "@/lib/review-types";
 import { personalInfo } from "@/lib/constants";
 
 interface MiraReviewDetailProps {

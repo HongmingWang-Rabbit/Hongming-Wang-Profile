@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isValidLocale, locales, type Locale } from "@/i18n/config";
+import { isValidLocale, type Locale } from "@/i18n/config";
 import { siteConfig, personalInfo } from "@/lib/constants";
 import {
-  getAllReviewSlugs,
   getReviewBySlug,
   getLocalized,
   type ProductReview,
 } from "@/lib/reviews";
-import { MiraReviewDetail } from "@/components/sections/mira-review-detail";
+import { isReviewProtected } from "@/lib/review-auth";
+import { hasReviewAccess } from "@/lib/review-auth-server";
+import { ReviewPasswordGate } from "@/components/sections/review-password-gate";
 
-export async function generateStaticParams() {
-  const slugs = getAllReviewSlugs();
-  return locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -26,6 +24,27 @@ export async function generateMetadata({
 
   if (!review) return {};
 
+  const isProtected = Boolean(review.protected || isReviewProtected(slug));
+  const unlocked = isProtected ? await hasReviewAccess(slug) : true;
+
+  if (isProtected && !unlocked) {
+    return {
+      title: validLocale === "zh" ? "受密码保护的评测" : "Protected Review",
+      description:
+        validLocale === "zh"
+          ? "此评测受密码保护，请输入密码查看。"
+          : "This review is password protected. Enter the password to view.",
+      robots: {
+        index: false,
+        follow: false,
+        googleBot: {
+          index: false,
+          follow: false,
+        },
+      },
+    };
+  }
+
   const title = getLocalized(review.title, validLocale);
   const description = getLocalized(review.subtitle, validLocale);
   const canonicalUrl = `${siteConfig.url}/${validLocale}/reviews/${slug}`;
@@ -33,6 +52,18 @@ export async function generateMetadata({
   return {
     title,
     description,
+    ...(isProtected
+      ? {
+          robots: {
+            index: false,
+            follow: false,
+            googleBot: {
+              index: false,
+              follow: false,
+            },
+          },
+        }
+      : {}),
     keywords:
       validLocale === "zh"
         ? [
@@ -296,7 +327,24 @@ export default async function ReviewDetailPage({
     notFound();
   }
 
-  const schemas = generateReviewJsonLd(review, validLocale);
+  const isProtected = Boolean(review.protected || isReviewProtected(slug));
+  const unlocked = isProtected ? await hasReviewAccess(slug) : true;
+
+  if (isProtected && !unlocked) {
+    return (
+      <ReviewPasswordGate
+        slug={review.slug}
+        productName={review.productName}
+        version={review.version}
+        locale={validLocale}
+      />
+    );
+  }
+
+  const { MiraReviewDetail } = await import(
+    "@/components/sections/mira-review-detail"
+  );
+  const schemas = isProtected ? [] : generateReviewJsonLd(review, validLocale);
 
   return (
     <>

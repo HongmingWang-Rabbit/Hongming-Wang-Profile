@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isValidLocale, locales, type Locale } from "@/i18n/config";
 import { siteConfig, personalInfo } from "@/lib/constants";
-import { getAllReviews, getLocalized } from "@/lib/reviews";
+import { getPublicReviewCards, getUnprotectedReviews, getLocalized } from "@/lib/reviews";
 import { ReviewsListingClient } from "@/components/sections/reviews-listing";
 
 export async function generateStaticParams() {
@@ -42,7 +42,7 @@ export async function generateMetadata({
       siteName: siteConfig.name,
       images: [
         {
-          url: "/reviews/mira-pro-v0-0-902/og-preview.jpg",
+          url: siteConfig.ogImage,
           width: 1200,
           height: 630,
           alt: title,
@@ -53,7 +53,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/reviews/mira-pro-v0-0-902/og-preview.jpg"],
+      images: [siteConfig.ogImage],
     },
   };
 }
@@ -65,7 +65,8 @@ export default async function ReviewsPage({
 }) {
   const { locale } = await params;
   const validLocale: Locale = isValidLocale(locale) ? locale : "en";
-  const reviews = getAllReviews();
+  const reviewCards = getPublicReviewCards();
+  const publicReviews = getUnprotectedReviews();
   const baseUrl = siteConfig.url;
 
   const jsonLd = [
@@ -82,7 +83,7 @@ export default async function ReviewsPage({
       author: { "@id": `${baseUrl}/#person`, name: personalInfo.name },
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: reviews.map((r, idx) => ({
+        itemListElement: publicReviews.map((r, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
           url: `${baseUrl}/${validLocale}/reviews/${r.slug}`,
@@ -119,7 +120,7 @@ export default async function ReviewsPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       ))}
-      <ReviewsListingClient reviews={reviews} locale={validLocale} />
+      <ReviewsListingClient reviews={reviewCards} locale={validLocale} />
     </>
   );
 }

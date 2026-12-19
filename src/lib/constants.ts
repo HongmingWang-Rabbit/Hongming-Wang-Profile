@@ -183,9 +183,6 @@ ${skillsFormatted}
 Notable Projects:
 ${projectsFormatted}
 
-Featured Independent Product Reviews:
-- Mira (mira.pro) v0.0.902 Hands-On Product Review & 2026 Benchmark (Score: 84/100, 310 real metered API calls across Claude Code, OpenAI Codex, and Google Antigravity, 8 feature walkthrough videos, two-proxy privacy/billing analysis, Agent PM swarms, Plugin SDK audit, 10-tool comparison including Grok Bot): ${siteConfig.url}/en/reviews/mira-pro-v0-0-902
-
 Contact:
 - Email: ${personalInfo.email}
 - Phone: ${personalInfo.phone}

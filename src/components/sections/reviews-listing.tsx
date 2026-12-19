@@ -1,16 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { Calendar, ArrowRight, FileText, Award, Sparkles, Database } from "lucide-react";
+import { Calendar, ArrowRight, FileText, Award, Sparkles, Database, Lock } from "lucide-react";
 import { Navbar } from "@/components/ui/navbar";
 import { Footer } from "@/components/ui/footer";
 import { useDictionary } from "@/i18n/dictionary-provider";
 import type { Locale } from "@/i18n/config";
-import type { ProductReview } from "@/lib/reviews";
-import { getLocalized, formatReviewDate } from "@/lib/reviews";
+import type { PublicReviewCard } from "@/lib/review-types";
+import { getLocalized, formatReviewDate } from "@/lib/review-types";
 
 interface ReviewsListingClientProps {
-  reviews: ProductReview[];
+  reviews: PublicReviewCard[];
   locale: Locale;
 }
 
@@ -45,7 +45,54 @@ export function ReviewsListingClient({
 
             {/* Reviews Grid */}
             <div className="grid gap-8">
-              {reviews.map((review) => (
+              {reviews.map((review) =>
+                review.protected ? (
+                  <article
+                    key={review.slug}
+                    className="group card overflow-hidden transition-all duration-300 hover:border-primary-500/50 hover:shadow-xl hover:shadow-primary-500/5 p-6 sm:p-8"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                      <div className="flex items-start gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-primary-500/15 border border-primary-500/30 flex items-center justify-center text-primary-400 shrink-0">
+                          <Lock className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2 mb-2">
+                            <span className="px-2.5 py-0.5 text-xs font-mono font-semibold bg-primary-500/15 text-primary-400 border border-primary-500/25 rounded-full">
+                              {review.version}
+                            </span>
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/25 rounded-full">
+                              <Lock className="w-3 h-3" />
+                              {locale === "zh" ? "密码保护" : "Password Protected"}
+                            </span>
+                            <span className="flex items-center gap-1.5 text-xs text-neutral-500 font-mono">
+                              <Calendar className="w-3.5 h-3.5" />
+                              {formatReviewDate(review.datePublished, locale)}
+                            </span>
+                          </div>
+                          <h2 className="text-xl sm:text-2xl font-bold mb-1.5 leading-snug group-hover:text-primary-400 transition-colors">
+                            <Link href={`/${locale}/reviews/${review.slug}`}>
+                              {getLocalized(review.title, locale)}
+                            </Link>
+                          </h2>
+                          <p className="text-neutral-600 dark:text-neutral-400 text-sm sm:text-base">
+                            {locale === "zh"
+                              ? "此评测受密码保护，请输入密码解锁完整报告与附件。"
+                              : "This review is password protected. Enter the password to unlock the full report and attachments."}
+                          </p>
+                        </div>
+                      </div>
+                      <Link
+                        href={`/${locale}/reviews/${review.slug}`}
+                        className="btn-primary text-sm py-2.5 px-5 shrink-0 self-start sm:self-center"
+                      >
+                        <Lock className="w-4 h-4" />
+                        {locale === "zh" ? "输入密码查看" : "Unlock Review"}
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </article>
+                ) : (
                 <article
                   key={review.slug}
                   className="group card overflow-hidden transition-all duration-300 hover:border-primary-500/50 hover:shadow-xl hover:shadow-primary-500/5"
@@ -141,7 +188,8 @@ export function ReviewsListingClient({
                     </div>
                   </div>
                 </article>
-              ))}
+                )
+              )}
             </div>
           </div>
         </section>

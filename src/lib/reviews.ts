@@ -1,110 +1,31 @@
-import type { Locale } from "@/i18n/config";
+import type {
+  LocalizedText,
+  ReviewFeatureVideo,
+  TelemetryRow,
+  ScorePointItem,
+  ScorecardAxis,
+  CompetitorRow,
+  ReviewFaqItem,
+  ProductReview,
+  PublicReviewCard,
+} from "./review-types";
 
-export interface LocalizedText {
-  en: string;
-  zh: string;
-}
-
-export interface ReviewFeatureVideo {
-  slug: string;
-  hero: boolean;
-  group: "multi-agent" | "orchestration" | "browser-qa" | "economics";
-  category: LocalizedText;
-  title: LocalizedText;
-  desc: LocalizedText;
-  receipt: LocalizedText;
-  caveat: LocalizedText;
-  durationSec: number;
-}
-
-export interface TelemetryRow {
-  agent: string;
-  model: string;
-  calls: number;
-  errors: string;
-  hasError: boolean;
-  cacheHit: string;
-  highCache?: boolean;
-  outputSpeed: string;
-  retailApi: string;
-  miraCredits: string;
-  multiplier: LocalizedText;
-  isTotal?: boolean;
-}
-
-export interface ScorePointItem {
-  pts: number;
-  title: LocalizedText;
-  evidence: LocalizedText;
-}
-
-export interface ScorecardAxis {
-  id: string;
-  label: LocalizedText;
-  detail: LocalizedText;
-  score: number;
-  max: number;
-  tone: "primary" | "blue" | "amber" | "rose";
-  gained: ScorePointItem[];
-  lost: ScorePointItem[];
-}
-
-export interface CompetitorRow {
-  product: string;
-  category: LocalizedText;
-  oss: LocalizedText;
-  models: LocalizedText;
-  cloudMobile: LocalizedText;
-  startingCost: LocalizedText;
-  bestFit: LocalizedText;
-  highlight?: boolean;
-}
-
-export interface ReviewFaqItem {
-  q: LocalizedText;
-  a: LocalizedText;
-}
-
-export interface ProductReview {
-  slug: string;
-  productName: string;
-  productUrl: string;
-  version: string;
-  datePublished: string;
-  dateModified: string;
-  score: number;
-  maxScore: number;
-  verdictBadge: LocalizedText;
-  title: LocalizedText;
-  subtitle: LocalizedText;
-  summaryBlock: LocalizedText;
-  tags: string[];
-  coverImage: string;
-  pdfUrl: string;
-  csvUrl: string;
-  markdownUrl: string;
-  hdBaseUrl: string;
-  mediaBaseUrl: string;
-  kpis: {
-    value: string;
-    label: LocalizedText;
-    accent?: boolean;
-  }[];
-  scorecard: ScorecardAxis[];
-  features: ReviewFeatureVideo[];
-  telemetry: TelemetryRow[];
-  evalDefects: {
-    seeded: LocalizedText[];
-    organic: LocalizedText[];
-  };
-  pros: LocalizedText[];
-  cons: LocalizedText[];
-  competitors: CompetitorRow[];
-  faqs: ReviewFaqItem[];
-}
+export type {
+  LocalizedText,
+  ReviewFeatureVideo,
+  TelemetryRow,
+  ScorePointItem,
+  ScorecardAxis,
+  CompetitorRow,
+  ReviewFaqItem,
+  ProductReview,
+  PublicReviewCard,
+};
+export { getLocalized, formatReviewDate } from "./review-types";
 
 export const miraReview: ProductReview = {
   slug: "mira-pro-v0-0-902",
+  protected: true,
   productName: "Mira (mira.pro)",
   productUrl: "https://mira.pro",
   version: "v0.0.902",
@@ -138,12 +59,12 @@ export const miraReview: ProductReview = {
     "Multi-Agent",
     "Benchmark",
   ],
-  coverImage: "/reviews/mira-pro-v0-0-902/og-preview.jpg",
-  pdfUrl: "/reviews/mira-pro-v0-0-902/Mira_Pro_v0.0.902_Product_Review.pdf",
-  csvUrl: "/reviews/mira-pro-v0-0-902/full_eval_batch1_2.csv",
-  markdownUrl: "/reviews/mira-pro-v0-0-902.md",
+  coverImage: "/api/reviews/mira-pro-v0-0-902/assets/og-preview.jpg",
+  pdfUrl: "/api/reviews/mira-pro-v0-0-902/assets/Mira_Pro_v0.0.902_Product_Review.pdf",
+  csvUrl: "/api/reviews/mira-pro-v0-0-902/assets/full_eval_batch1_2.csv",
+  markdownUrl: "/api/reviews/mira-pro-v0-0-902/assets/mira-pro-v0-0-902.md",
   hdBaseUrl: "https://mira-pro-review.vercel.app/hd",
-  mediaBaseUrl: "/reviews/mira-pro-v0-0-902/media",
+  mediaBaseUrl: "/api/reviews/mira-pro-v0-0-902/assets/media",
   kpis: [
     {
       value: "310 Calls",
@@ -1107,25 +1028,49 @@ export function getAllReviews(): ProductReview[] {
   return productReviews;
 }
 
+export function getUnprotectedReviews(): ProductReview[] {
+  return productReviews.filter((r) => !r.protected);
+}
+
+export function getPublicReviewCards(): PublicReviewCard[] {
+  return productReviews.map((r): PublicReviewCard => {
+    if (r.protected) {
+      return {
+        protected: true,
+        slug: r.slug,
+        productName: r.productName,
+        version: r.version,
+        datePublished: r.datePublished,
+        title: {
+          en: `${r.productName} ${r.version} Product Review`,
+          zh: `${r.productName} ${r.version} 产品评测`,
+        },
+      };
+    }
+
+    return {
+      protected: false,
+      slug: r.slug,
+      productName: r.productName,
+      version: r.version,
+      datePublished: r.datePublished,
+      score: r.score,
+      maxScore: r.maxScore,
+      verdictBadge: r.verdictBadge,
+      title: r.title,
+      subtitle: r.subtitle,
+      coverImage: r.coverImage,
+      pdfUrl: r.pdfUrl,
+      csvUrl: r.csvUrl,
+      kpis: r.kpis,
+    };
+  });
+}
+
 export function getReviewBySlug(slug: string): ProductReview | undefined {
   return productReviews.find((r) => r.slug === slug);
 }
 
 export function getAllReviewSlugs(): string[] {
   return productReviews.map((r) => r.slug);
-}
-
-export function getLocalized(text: LocalizedText, locale: Locale): string {
-  return text[locale] ?? text.en;
-}
-
-export function formatReviewDate(dateString: string, locale: Locale): string {
-  const [y, m, d] = dateString.split("-").map(Number);
-  const date = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
-  return date.toLocaleDateString(locale === "zh" ? "zh-CN" : "en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
 }

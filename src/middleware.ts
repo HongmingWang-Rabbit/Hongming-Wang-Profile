@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { locales, defaultLocale, isValidLocale } from "./i18n/config";
+import {
+  getReviewCookieName,
+  isReviewProtected,
+  verifyReviewAccessToken,
+} from "./lib/review-auth";
 
 // Cookie name for storing user's language preference
 const LOCALE_COOKIE = "NEXT_LOCALE";
@@ -32,7 +37,7 @@ function getPreferredLocale(request: NextRequest): string {
   return defaultLocale;
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Skip API routes, static files, and Next.js internals
@@ -51,6 +56,29 @@ export function middleware(request: NextRequest) {
   );
 
   if (pathnameLocale) {
+    // Internally rewrite unauthenticated requests for protected reviews to an
+    // isolated /locked route so the full review component JS chunk is never shipped.
+    const reviewMatch = /^\/(en|zh)\/reviews\/([^/]+)\/?$/.exec(pathname);
+    if (reviewMatch) {
+      const slug = reviewMatch[2];
+      if (isReviewProtected(slug)) {
+        const token = request.cookies.get(getReviewCookieName(slug))?.value;
+        const authorized = await verifyReviewAccessToken(slug, token);
+        if (!authorized) {
+          const lockedUrl = request.nextUrl.clone();
+          lockedUrl.pathname = `/${pathnameLocale}/reviews/${slug}/locked`;
+          const response = NextResponse.rewrite(lockedUrl);
+          response.cookies.set(LOCALE_COOKIE, pathnameLocale, {
+            maxAge: 60 * 60 * 24 * 365,
+            path: "/",
+          });
+          response.headers.set("Cache-Control", "private, no-store");
+          response.headers.set("X-Robots-Tag", "noindex, nofollow");
+          return response;
+        }
+      }
+    }
+
     // Valid locale in URL — set cookie to remember and continue
     const response = NextResponse.next();
     response.cookies.set(LOCALE_COOKIE, pathnameLocale, {
