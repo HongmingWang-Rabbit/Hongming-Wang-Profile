@@ -1,0 +1,19 @@
+# Hongming Wang (wanghongming.xyz)
+
+> Full-Stack Engineer, AI Agent Systems Architect, and Co-founder & CTO of Enter OS (Vancouver, Canada). Builds multi-agent orchestration infrastructure, production DeFi systems ($90M+ trading volume, 53K+ users), multi-tenant SaaS, and publishes receipt-backed hands-on benchmarks of AI coding agents and developer workspaces.
+
+## Portfolio & Sections
+- [Home (EN)](https://www.wanghongming.xyz/en): Biography, work experience, projects, skills, and contact.
+- [Home (ZH)](https://www.wanghongming.xyz/zh): Chinese portfolio homepage.
+- [Product Reviews Index](https://www.wanghongming.xyz/en/reviews): Receipt-backed engineering reviews of AI developer tools.
+- [Blog (EN)](https://www.wanghongming.xyz/en/blog): Technical essays on AI agents, blast radius security, multi-provider engineering teams, and loop engineering.
+- [Blog (ZH)](https://www.wanghongming.xyz/zh/blog): Chinese editions of all engineering essays.
+- [Projects — Molecules AI](https://www.wanghongming.xyz/en/projects/molecules-ai): Operating system for AI agent organizations (1st place, NVIDIA DGX Spark Hackathon China 2026).
+
+## Selected Blog Articles
+- [An AI Wiped a Production Database in 9 Seconds. Don't Blame the AI.](https://www.wanghongming.xyz/en/blog/nine-seconds-to-wipe-a-database)
+- [AI Is Just a Hack. So Was Newton.](https://www.wanghongming.xyz/en/blog/ai-is-just-a-hack)
+
+## Full Context for AI Agents
+- [Full Plain-Text Knowledge File (llms-full.txt)](https://www.wanghongming.xyz/llms-full.txt)
+- [Sitemap](https://www.wanghongming.xyz/sitemap.xml)

@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "Hongming Wang | Full-Stack Developer",
   description:
     "Full-Stack Developer with 4+ years of experience building production DeFi platforms, multi-tenant SaaS, and AI-powered applications. Built multi-chain DeFi ecosystem processing $90M+ trading volume with 53K+ users.",
-  url: "https://wanghongming.xyz",
+  url: "https://www.wanghongming.xyz",
   ogImage: "/og-image.png",
   links: {
     github: "https://github.com/HongmingWang-Rabbit",

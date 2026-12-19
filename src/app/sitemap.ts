@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { getAllPosts } from "@/lib/blog";
 import { getAllProjects } from "@/lib/projects";
+import { getUnprotectedReviews } from "@/lib/reviews";
 import { siteConfig } from "@/lib/constants";
 
 const baseUrl = siteConfig.url;
@@ -74,6 +75,63 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
+  // Product Reviews listing pages
+  const reviewListingEntries = locales.map((locale) => ({
+    url: `${baseUrl}/${locale}/reviews`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
+    alternates: {
+      languages: {
+        ...Object.fromEntries(
+          locales.map((l) => [l, `${baseUrl}/${l}/reviews`])
+        ),
+        "x-default": `${baseUrl}/en/reviews`,
+      },
+    },
+  }));
+
+  // Individual Product Review pages (exclude password-protected reviews)
+  const reviews = getUnprotectedReviews();
+  const reviewEntries = reviews.flatMap((review) =>
+    locales.map((locale) => ({
+      url: `${baseUrl}/${locale}/reviews/${review.slug}`,
+      lastModified: new Date(review.dateModified),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          ...Object.fromEntries(
+            locales.map((l) => [l, `${baseUrl}/${l}/reviews/${review.slug}`])
+          ),
+          "x-default": `${baseUrl}/en/reviews/${review.slug}`,
+        },
+      },
+    }))
+  );
+
+  // Machine-readable agent discovery files
+  const agentDiscoveryEntries = [
+    {
+      url: `${baseUrl}/llms.txt`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/llms-full.txt`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    },
+    ...reviews.map((review) => ({
+      url: `${baseUrl}${review.markdownUrl}`,
+      lastModified: new Date(review.dateModified),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
   // Media listing pages
   const mediaEntries = locales.map((locale) => ({
     url: `${baseUrl}/${locale}/media`,
@@ -109,9 +167,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     rootEntry,
     ...localeEntries,
+    ...reviewListingEntries,
+    ...reviewEntries,
     ...blogListingEntries,
     ...blogPostEntries,
     ...projectEntries,
     ...mediaEntries,
+    ...agentDiscoveryEntries,
   ];
 }
