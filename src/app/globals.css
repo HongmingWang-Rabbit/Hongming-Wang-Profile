@@ -127,6 +127,22 @@
   @apply text-base sm:text-lg leading-relaxed text-neutral-700 dark:text-neutral-300;
 }
 
+.blog-content .blog-ul {
+  @apply list-disc list-inside space-y-2 my-5 pl-2;
+}
+
+.blog-content .blog-ul li {
+  @apply text-base sm:text-lg leading-relaxed text-neutral-700 dark:text-neutral-300;
+}
+
+.blog-content .blog-img {
+  @apply w-full rounded-xl border border-neutral-200 dark:border-dark-border mt-6 mb-2 object-cover;
+}
+
+.blog-content .blog-link {
+  @apply text-primary-600 dark:text-primary-400 underline underline-offset-2 hover:text-primary-500 transition-colors;
+}
+
 .blog-content .blog-hr {
   @apply my-8 border-neutral-200 dark:border-dark-border;
 }

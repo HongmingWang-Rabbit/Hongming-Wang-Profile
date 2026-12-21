@@ -7,6 +7,7 @@ export interface BlogPost {
   tags: string[];
   coverImage?: string;
   youtubeId?: string;
+  videoCaption?: { en: string; zh: string };
   title: { en: string; zh: string };
   subtitle: { en: string; zh: string };
   content: { en: string; zh: string };
@@ -17,226 +18,273 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "web-summit-vancouver-north-american-tech-shift",
     date: "2026-12-20",
-    readingTime: { en: 6, zh: 6 },
+    readingTime: { en: 7, zh: 7 },
     tags: ["Web Summit Vancouver", "Canadian Tech", "Venture Capital", "AI Compute", "British Columbia"],
     coverImage: "/blog/web-summit-vancouver-north-american-tech-shift/cover.jpg",
+    youtubeId: "U3hlaz_uwns",
+    videoCaption: {
+      en: "Official broadcast: Web Summit Vancouver 2026 Opening Night (Web Summit official YouTube channel).",
+      zh: "官方直播录像：Web Summit Vancouver 2026 开幕之夜（Web Summit 官方 YouTube 频道）。",
+    },
     title: {
       en: "Web Summit Vancouver and the Westward Shift of North America's Flagship Tech Stage",
       zh: "Web Summit Vancouver：北美旗舰科技峰会西移背后的温哥华算力与创投格局",
     },
     subtitle: {
-      en: "How a $6.6 million federal anchor commitment, a $20 million SFU–InBC venture fund, and federal AI compute investments turned Vancouver into North America's newest global tech summit hub.",
-      zh: "660 万加元联邦锚定资金、2000 万加元 SFU–InBC 创投基金与联邦 AI 算力投入，如何把温哥华推上北美全球科技峰会的新核心舞台。",
+      en: "From my seat building AI infrastructure in Greater Vancouver, here is what a $6.6M federal anchor commitment, a $20M SFU–InBC venture fund, and federal AI compute announcements actually mean — and what still needs proving.",
+      zh: "站在大温一线建设 AI 基础设施的视角，看 660 万加元联邦锚定资金、2000 万加元 SFU–InBC 创投基金与联邦 AI 算力发布，究竟改变了什么，又还有哪些地方需要交卷。",
     },
     content: {
-      en: `When Web Summit announced that it would retire Toronto's Collision conference and launch **Web Summit Vancouver** as its new North American flagship starting in May 2025, the move looked at first glance like a simple change of host city. Looking at the public funding disclosures and institutional announcements released across 2024 through May 2026, a clearer strategic picture emerges: public agencies in British Columbia and Ottawa treated the three-year conference mandate as a coordinated capital-formation catalyst for the Pacific coast's deep-tech and AI ecosystem.
+      en: `When Web Summit first announced that it was retiring Toronto's Collision conference and moving its North American flagship west to launch **Web Summit Vancouver** starting in May 2025, my first reaction as a founder building AI infrastructure in Greater Vancouver was skeptical. Big conferences love announcing big numbers, filling hotel rooms for four days, and leaving local startups right back where they started on Monday morning.
+
+Watching the official Opening Night broadcast and reading through the public filings from 2024 through May 2026 changed my read on what happened here. What actually stood out to me was not the stage lighting or the tourism press releases — it was how deliberately British Columbia and Ottawa used a three-year conference calendar to force capital and compute announcements onto a single Pacific deadline.
+
+![Vancouver Convention Centre waterfront across Coal Harbour, home of Web Summit Vancouver](/blog/web-summit-vancouver-north-american-tech-shift/vancouver-convention-centre.jpg)
+
+*Vancouver Convention Centre West waterfront, host venue for Web Summit Vancouver. Photo: Chris, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.*
 
 ## Why Ottawa and B.C. backed a three-year Pacific anchor
 
-According to Pacific Economic Development Canada (PacifiCan), the Government of Canada committed **$6.6 million to Destination Vancouver** to host Web Summit in Vancouver over three consecutive years starting in May 2025. The bid was assembled by a coalition spanning Destination Vancouver, PacifiCan, the Province of British Columbia, Innovate BC, Invest Vancouver, and the City of Vancouver.
+According to Pacific Economic Development Canada (PacifiCan), the Government of Canada committed **$6.6 million to Destination Vancouver** to host Web Summit in Vancouver for three consecutive years starting in May 2025, backed by a coalition spanning Destination Vancouver, PacifiCan, the Province of British Columbia, Innovate BC, Invest Vancouver, and the City of Vancouver.
 
-The economic thesis rests on scale that is frequently underestimated outside the Pacific Northwest. PacifiCan reported that British Columbia's technology sector comprises **more than 11,000 companies employing over 200,000 people** (with Web Summit's launch release citing over 220,000 workers and growth at twice the pace of the broader provincial economy). Between 2016 and 2021, Vancouver ranked first in North America for high-tech job growth with a **62.7% increase**, and provincial tech salaries average nearly **80% above the provincial baseline**.
+Living and hiring in the Lower Mainland, I see the gap between perception and reality every week. Outside the Pacific Northwest, people still talk about Vancouver as if it were mostly a branch-office city for U.S. big tech. The numbers in PacifiCan's filing tell a different story: British Columbia's tech sector spans **more than 11,000 companies employing over 200,000 people** (with Web Summit's launch release citing over 220,000 workers growing at twice the provincial rate). Between 2016 and 2021, Vancouver led North America in high-tech job growth at **62.7%**, and provincial tech salaries average nearly **80% above the B.C. baseline**.
 
-Bringing Web Summit's flagship North American brand—alongside its global portfolio in Lisbon, Rio, Qatar, and RISE—gave local deep-tech founders direct proximity to international venture partners and enterprise buyers without leaving the Pacific time zone.
+Bringing Web Summit's North American flagship — alongside Lisbon, Rio, Qatar, and RISE — onto our own doorstep changes the gravity for local engineering teams. You can also see the energy of the format in Web Summit's official [2025 Event Highlights reel](https://www.youtube.com/watch?v=qFmEwLwCUDU) and [2026 Day One stage stream](https://www.youtube.com/watch?v=FrhFEl8yKGE).
 
-## May 2026: From venue hosting to venture and compute announcements
+![Official Web Summit Centre Stage fireside discussion](/blog/web-summit-vancouver-north-american-tech-shift/web-summit-centre-stage.jpg)
 
-By the May 2026 edition, the summit week had evolved from a tourism win into a policy and capital announcement calendar.
+*Centre Stage discussion at Web Summit. Official photo: Web Summit, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.*
 
-On May 12, 2026, timed to coincide with Web Summit Vancouver, the British Columbia Ministry of Jobs and Economic Growth announced that **InBC Investment Corp. (InBC) and Simon Fraser University (SFU)** partnered to launch the **$20 million SFU Innovates Venture Fund**. The fund pairs $7.5 million from InBC and $7.5 million from SFU with up to $5 million in additional capital raised through investors and philanthropic gifts.
+## May 2026: The moment summit week turned into a capital deadline
 
-The mandate targets early-stage B.C. companies built on research by SFU faculty, students, and alumni across **life sciences, deep tech, and clean tech**. The province pointed to Vancouver-based quantum computing company **Photonic Inc.**—an SFU spin-off that has attracted **$375 million in investment** and created more than 160 jobs—as the template for commercialising university research locally while keeping intellectual property anchored in British Columbia.
+What convinced me that the May 2026 edition was more than a hospitality win was the timing of the institutional cheques.
 
-The fund aligns directly with British Columbia's **Look West** economic strategy, which sets explicit benchmarks to grow the economic value of provincial tech sectors by 75%, double tech employment to **400,000**, and double life sciences employment to **40,000**.
+On May 12, 2026 — timed directly to Web Summit Vancouver — the B.C. Ministry of Jobs and Economic Growth announced that **InBC Investment Corp. (InBC) and Simon Fraser University (SFU)** teamed up to launch the **$20 million SFU Innovates Venture Fund** ($7.5 million from InBC, $7.5 million from SFU, and up to $5 million raised from investors and philanthropy). The fund backs early-stage B.C. ventures emerging from SFU faculty, students, and alumni across **life sciences, deep tech, and clean tech**, citing SFU spin-off **Photonic Inc.** — which has attracted **$375 million in investment** and created more than 160 jobs — as the proof point for keeping quantum and deep-tech IP anchored in British Columbia.
 
-In the same May 2026 window, Innovation, Science and Economic Development Canada (ISED) confirmed that **Evan Solomon**, Minister of Artificial Intelligence and Digital Innovation, attended Web Summit Vancouver to unveil new federal investments in Canadian **AI compute** infrastructure.
+That ties directly into B.C.'s **Look West** targets: lifting provincial tech value by 75%, doubling tech employment to **400,000**, and doubling life sciences employment to **40,000**. In the exact same May 2026 window, ISED confirmed that federal AI Minister **Evan Solomon** came to Web Summit Vancouver to unveil new federal investments in Canadian **AI compute**.
 
-## What builders and technology reporters should watch next
+## My honest take: What actually excites me — and what I am skeptical of
 
-Covering a major summit from the outside through primary filings and ministerial releases strips away stage hype and highlights the three durable questions that will decide whether Web Summit Vancouver compounds past its 2027 term:
+Here is my candid view as someone running **Molecules AI Inc.** out of Richmond and shipping multi-agent and voice infrastructure into production every week:
 
-1. **Lab-to-market velocity.** SFU has supported more than 500 ventures to date, yet early-stage deep tech and quantum firms face steep capital gaps between seed grants and Series B. Matching university spin-out pipelines with dedicated provincial co-investment vehicles like InBC directly addresses that bottleneck.
-2. **Sovereign compute access for mid-market teams.** Federal AI compute announcements matter only if startups outside major enterprise labs can access reliable training and inference capacity at predictable unit economics.
-3. **Cross-border deal flow.** The long-term measure of a North American flagship conference is not hotel occupancy; it is whether global investors flying into Vancouver in May return in October to lead rounds in Canadian robotics, photonics, clean tech, and applied AI.
+- **What I genuinely like:** Tying university spin-outs to provincial co-investment money fixes a real hole. SFU has supported more than 500 ventures, yet in Canada the hardest cheque to raise has always been the bridge between a university grant and a real institutional Series A. A $20 million vehicle dedicated to B.C. deep-tech founders is concrete, not ceremonial.
+- **Where I stay skeptical:** Federal "AI compute" announcements look great on a keynote slide, but for a startup running inference and GPU pipelines every day, the only metric that matters is **time to usable capacity and unit cost per token or GPU-hour**. If sovereign compute programmes take nine months of committee paperwork to access, commercial builders will keep defaulting to U.S. hyperscalers while the press release gathers dust.
+- **What I want to press speakers on next:** When Web Summit Vancouver returns, the real scorecard is not badge count or party budgets. It is how many international funds that flew into YVR in May came back in October to actually lead rounds in B.C. robotics, photonics, and applied AI teams — and how many local startups turned stage intros into recurring enterprise revenue.
 
-For founders and technology journalists tracking Canada's innovation map, Web Summit Vancouver marks a clear inflection point: Western Canada is no longer treated as a regional satellite of Toronto or Silicon Valley, but as a primary stage where sovereign compute policy, university spin-outs, and international capital meet.
+For builders and technology reporters watching Canada's map redraw itself, Web Summit Vancouver has already done something overdue: it stopped treating the Canadian west coast as a regional side note and forced policy, university labs, and global capital onto the same Pacific stage.
 
-*Primary sources: [Pacific Economic Development Canada (Canada.ca)](https://www.canada.ca/en/pacific-economic-development/news/2024/06/pacifican-funding-of-66-million-will-connect-bc-tech-sector-to-global-opportunities.html), [CNW / Web Summit Vancouver](https://www.newswire.ca/news-releases/web-summit-vancouver-to-succeed-collision-conference-in-2025-860505625.html), [Province of British Columbia News](https://news.gov.bc.ca/releases/2026JEG0034-000533), and [Innovation, Science and Economic Development Canada (Canada.ca)](https://www.canada.ca/en/innovation-science-economic-development/news/2026/05/minister-solomon-to-attend-web-summit-vancouver-and-announce-investments-in-ai-compute.html).*`,
-      zh: `当 Web Summit 宣布结束多伦多 Collision 峰会、并从 2025 年 5 月起在温哥华启动全新北美旗舰大会 **Web Summit Vancouver** 时，外界最初很容易将其看作一次单纯的举办地迁移。但把 2024 年至 2026 年 5 月间联邦与卑诗省的官方拨款与政策公告串起来看，背后的逻辑非常清晰：渥太华与维多利亚正在把这场为期三年的国际科技峰会，当作撬动太平洋西岸深科技与 AI 资本汇聚的系统性杠杆。
+*Primary sources & official broadcasts: [PacifiCan (Canada.ca)](https://www.canada.ca/en/pacific-economic-development/news/2024/06/pacifican-funding-of-66-million-will-connect-bc-tech-sector-to-global-opportunities.html), [CNW / Web Summit Vancouver](https://www.newswire.ca/news-releases/web-summit-vancouver-to-succeed-collision-conference-in-2025-860505625.html), [Province of B.C. News](https://news.gov.bc.ca/releases/2026JEG0034-000533), [ISED (Canada.ca)](https://www.canada.ca/en/innovation-science-economic-development/news/2026/05/minister-solomon-to-attend-web-summit-vancouver-and-announce-investments-in-ai-compute.html), and [Web Summit Official YouTube](https://www.youtube.com/watch?v=U3hlaz_uwns).*`,
+      zh: `当 Web Summit 宣布告别多伦多 Collision 峰会、从 2025 年 5 月起把北美旗舰大会西移至温哥华启动 **Web Summit Vancouver** 时，作为一名长期在大温哥华地区做 AI 基础设施的创业者，我的第一反应其实是偏怀疑的。大型科技会议最擅长喊出漂亮的参会数字、把市中心酒店订满四天，可到了下周一早上，本地初创公司往往还是得回到老样子。
+
+但在看完官方开幕之夜录像，又把 2024 年至 2026 年 5 月的联邦和省级公开文件顺了一遍之后，我对这件事的判断发生了变化。真正打动我的不是舞台灯光或文旅通稿，而是卑诗省与渥太华把这场三年期峰会当成了一个强制对齐的时间节点——把高校基金、省级资本和联邦算力政策全部压在同一个太平洋窗口里落地。
+
+![温哥华会议中心西翼海滨全景，Web Summit Vancouver 主会场](/blog/web-summit-vancouver-north-american-tech-shift/vancouver-convention-centre.jpg)
+
+*温哥华会议中心西翼海滨全景，Web Summit Vancouver 举办地。摄影：Chris，[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)，来源：Wikimedia Commons。*
 
 ## 为什么联邦与卑诗省联手押注三年期太平洋旗舰舞台
 
 根据加拿大太平洋经济发展署（PacifiCan）披露，加拿大联邦政府向 Destination Vancouver 提供了 **660 万加元** 资金，支持温哥华自 2025 年 5 月起连续三年承办 Web Summit。该申办联盟汇集了 Destination Vancouver、PacifiCan、卑诗省政府、Innovate BC、Invest Vancouver 以及温哥华市政府。
 
-这笔投入背后的基本面，在太平洋西北地区以外经常被低估。PacifiCan 数据显示，卑诗省科技产业已拥有 **超过 11,000 家企业、逾 20 万名从业者**（大会联合公告口径逾 22 万人，增速达到全省整体经济的两倍）。2016 至 2021 年间，温哥华以 **62.7%** 的增速位居北美高科技就业增长第一，省内科技岗位平均薪酬高出全省平均水平近 **80%**。
+长期在大温招人、做产品，我对“外界印象”和“本地现实”的落差感触很深。在太平洋西北地区之外，很多人至今把温哥华看作美国科技巨头的研发分部。但 PacifiCan 的统计写得很清楚：卑诗省科技产业已拥有 **超过 11,000 家企业、逾 20 万名从业者**（大会联合公告口径逾 22 万人，增速达到全省整体经济的两倍）；2016 至 2021 年间，温哥华以 **62.7%** 的增速位居北美高科技就业增长第一，省内科技岗位平均薪酬高出全省平均水平近 **80%**。
 
-将 Web Summit 的北美旗舰品牌（与里斯本、里约、卡塔尔和 RISE 并列）落地温哥华，让本地深科技创业者无需跨时区出差，就能在主场直接对接国际风投和企业买家。
+把 Web Summit 的北美旗舰品牌（与里斯本、里约、卡塔尔和 RISE 并列）放到我们家门口，正在改变本地工程团队对接全球资本的重力场。大会的节奏也能从官方 [2025 精彩回顾短片](https://www.youtube.com/watch?v=qFmEwLwCUDU) 和 [2026 首日主舞台录像](https://www.youtube.com/watch?v=FrhFEl8yKGE) 中直观感受到。
 
-## 2026 年 5 月：从“办会引流”升级为创投与算力发布窗口
+![Web Summit 官方主舞台对谈现场](/blog/web-summit-vancouver-north-american-tech-shift/web-summit-centre-stage.jpg)
 
-到了 2026 年 5 月，Web Summit Vancouver 峰会周已经明显演变为政策、高校创投与算力资本的集中发布节点。
+*Web Summit 主舞台对话现场。官方摄影：Web Summit，[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)，来源：Wikimedia Commons。*
 
-2026 年 5 月 12 日，配合 Web Summit Vancouver 召开，卑诗省就业与经济增长厅宣布 **InBC Investment Corp.（InBC）与西门菲莎大学（SFU）** 联合推出规模 **2,000 万加元的 SFU Innovates 创投基金**。其中 InBC 与 SFU 各出资 750 万加元，另有最高 500 万加元来自外部投资与公益募资。
+## 2026 年 5 月：峰会周真正变成“交卷窗口”
 
-该基金重点投资由 SFU 科研人员、学生和校友孵化的早期卑诗省企业，聚焦 **生命科学、深科技与清洁技术**。省政府特别以 SFU 衍生量子计算企业 **Photonic Inc.** 为样本——该公司已累计获得 **3.75 亿加元投资**、创造逾 160 个岗位——目标是在本地完成科研成果商业化，同时把核心知识产权留在卑诗省。
+让我真正觉得 2026 年 5 月这一届不再只是文旅项目的，是真金白银的落地节奏。
 
-这一布局直接呼应卑诗省 **Look West** 经济战略的量化目标：推动科技产业经济总值提升 75%、科技就业翻倍至 **40 万人**，并将生命科学就业翻倍至 **4 万人**。同期，加拿大创新、科学与经济发展部（ISED）也确认，联邦人工智能与数字创新部长 **Evan Solomon** 出席 Web Summit Vancouver 并宣布加拿大 **AI 算力** 基础设施新投资。
+2026 年 5 月 12 日，配合 Web Summit Vancouver 召开，卑诗省就业与经济增长厅宣布 **InBC Investment Corp.（InBC）与西门菲莎大学（SFU）** 联合推出规模 **2,000 万加元的 SFU Innovates 创投基金**（InBC 与 SFU 各出资 750 万加元，另有最高 500 万加元来自外部投资与公益募资），重点押注 SFU 体系孵化的 **生命科学、深科技与清洁技术** 早期企业。省政府举出的样板是 SFU 衍生量子计算公司 **Photonic Inc.**——已累计融资 **3.75 亿加元**、创造逾 160 个岗位。这直接呼应卑诗省 **Look West** 战略：科技产业经济总值提升 75%、科技就业翻倍至 **40 万人**、生命科学就业翻倍至 **4 万人**。同一周，联邦 AI 部长 **Evan Solomon** 也到场宣布了加拿大 **AI 算力** 新投资。
 
-## 创业者与科技媒体接下来该盯住什么
+## 我的坦诚看法：什么让我兴奋，什么我依然存疑
 
-透过原始政府公告与基金条款去审视大型科技峰会，比追逐舞台热词更能看清真正决定 2027 年之后复利效应的三个变量：
+站在列治文经营 **Molecules AI Inc.**、每周都在把多智能体与语音系统推向生产环境的视角，我有三句大实话：
 
-1. **实验室到市场的转化速度。** SFU 迄今已支持逾 500 个创业项目，但深科技与量子计算团队在种子资助与 B 轮之间仍面临显著资金断层。高校孵化体系与 InBC 这类省级联合投资基金绑定，直击这一痛点。
-2. **中腰部团队的自主算力可得性。** 联邦 AI 算力投入是否真正奏效，取决于大型实验室之外的初创公司能否以可预期的单位成本获得稳定的训练与推理资源。
-3. **跨季节的持续交易流。** 一场北美旗舰科技大会的长期价值不在酒店入住率，而在于五月飞来温哥华的国际投资人，会不会在十月再次回到这里领投加拿大机器人、光子量子、清洁能源与应用 AI 项目。
+- **真正让我认可的部分：** 把高校科研孵化与省级联合投资基金绑在一起，打中了加拿大创投最痛的断层。SFU 已经孵化了 500 多个项目，但从高校资助跨到正规机构 A 轮之间一直缺第一张敢签字的本地支票。2,000 万加元定向基金是实打实的补位。
+- **我保持警惕的部分：** 联邦“自主 AI 算力”在主舞台 PPT 上很好看，但对每天真刀真枪跑推理和 GPU 集群的团队来说，唯一有意义的指标只有两个——**多久能拿到可用算力，以及每百万 token / 每张卡小时的真实单位成本**。如果申请自主算力要走九个月评审流程，商业团队还是会毫不犹豫继续用美国云厂商。
+- **下一次我最想追问的问题：** 衡量 Web Summit Vancouver 成不成功，从来不看发了多少胸牌、办了多少酒会，而要看五月飞来 YVR 的国际基金里，有多少家在十月重新回到温哥华领投本地机器人、光子量子和应用 AI 项目，又有多少本地团队把台上的合影变成了长期的企业合同。
 
-对于关注加拿大创新版图的创业者与科技记者而言，Web Summit Vancouver 释放了一个清晰信号：加西已不再只是多伦多或硅谷的边缘卫星，而正在成为自主算力政策、高校科研转化与国际资本正面交汇的核心舞台。`,
+至少有一点已经发生：温哥华不再被当成多伦多或硅谷的边缘配角，而开始成为自主算力、高校科研转化与国际资本在太平洋西岸正面交汇的舞台。`,
     },
   },
   {
     slug: "all-in-2026-montreal-sovereign-open-source-ai",
     date: "2026-12-18",
-    readingTime: { en: 7, zh: 7 },
+    readingTime: { en: 8, zh: 8 },
     tags: ["ALL IN", "AI Sovereignty", "Open Source AI", "Montréal", "LawZero"],
     coverImage: "/blog/all-in-2026-montreal-sovereign-open-source-ai/cover.jpg",
+    youtubeId: "vUCo7-0-YQg",
+    videoCaption: {
+      en: "Official video: ALL IN Canada — Canada's Largest AI Event (ALL IN Canada official YouTube channel). Also watch Minister Evan Solomon's ALL IN 2026 opening keynote broadcast on YouTube.",
+      zh: "官方视频：ALL IN Canada — 加拿大最大规模人工智能峰会（ALL IN Canada 官方 YouTube 频道）。",
+    },
     title: {
       en: "ALL IN 2026 in Montréal: Open-Source AI Alliances, Transatlantic Mergers, and Canada's Safe-AI Bet",
       zh: "蒙特利尔 ALL IN 2026 深度观察：开源 AI 联盟、跨大西洋合并与加拿大安全 AI 重注",
     },
     subtitle: {
-      en: "With up to 10,000 participants from 50 countries, a CAD 150 million Canada–Germany commitment to LawZero, and the Mila–Mozilla–Hypertec open-source consortium, ALL IN 2026 showed what industrial AI policy looks like in practice.",
-      zh: "来自 50 个国家的近万名参与者、加德联合押注 LawZero，以及 Mila–Mozilla–Hypertec 开源 AI 联盟——ALL IN 2026 展现了产业级 AI 政策如何真正落地。",
+      en: "My engineering read on ALL IN 2026: why a 50/50 builder-to-buyer crowd, a CAD 150M Canada–Germany commitment to LawZero, and the Mila–Mozilla–Hypertec open-source consortium matter far more than another benchmark leaderboard.",
+      zh: "从工程建设者视角拆解 ALL IN 2026：为什么 50/50 供需结构、加德联合重注 LawZero 与 Mila–Mozilla–Hypertec 开源联盟，比又一份跑分榜单重要得多。",
     },
     content: {
-      en: `Most AI conferences spend two days debating benchmark leaderboards and speculative timelines. The official announcements coming out of **ALL IN 2026** in Montréal in September 2026 told a much more concrete story: Canada's flagship AI gathering, an initiative of Scale AI, has become the primary arena where sovereign AI alliances, cross-border commercial mergers, and enterprise deployment deals are formalised.
+      en: `I have a confession as an AI systems engineer: most AI conferences exhaust me. Too many panels recycle the same frontier-model benchmark charts while skipping the unglamorous problems that actually break systems in production — permissions, audit trails, latency, data residency, and buyer trust.
 
-## Scale with commercial discipline: 50/50 builders and buyers
+That is why following the official broadcasts and releases from **ALL IN 2026** in Montréal — including [Minister Evan Solomon's live opening keynote](https://www.youtube.com/watch?v=V4etWpSIYM0) and the closing disclosures from Scale AI and ISED — caught my attention so sharply. Unlike hype-heavy demo days, ALL IN 2026 read like an industrial deal table where sovereign AI policy, open-source tooling, and cross-border corporate consolidation actually got signed.
 
-According to ALL IN's closing release on September 18, 2026, the fourth edition drew **10,000 attendees from 50 countries** (with Innovation, Science and Economic Development Canada citing more than 8,500 participants from over 50 countries). More telling than the raw headcount is the audience mix organisers highlighted: a **50/50 split between AI solution providers and enterprise adopters** spanning healthcare, energy, aerospace, and manufacturing, alongside Canada's top 100 AI startups.
+![Palais des congrès de Montréal interior hall, venue of ALL IN 2026](/blog/all-in-2026-montreal-sovereign-open-source-ai/palais-des-congres-montreal.jpg)
 
-That ratio matters for anyone covering enterprise technology. Conferences dominated purely by vendors quickly turn into echo chambers; putting enterprise CIOs and industrial operators in the same room as model builders forces sessions toward deployment bottlenecks—specifically agentic AI reliability, world models, quantum integration, compute infrastructure, and cybersecurity.
+*Inside the Palais des congrès de Montréal, host venue for ALL IN. Photo: Jean Gagnon, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.*
 
-The speaker roster underscored that convergence of research, cloud infrastructure, telecom, and public policy, featuring Yoshua Bengio (LawZero), Aidan Gomez and Joelle Pineau (Cohere), Hugo Larochelle (Mila), Tulsee Doshi (Google DeepMind), Calista Redmond (NVIDIA), Raffi Krikorian (Mozilla), Marjorie Janiewicz (Mistral), George Osborne (OpenAI), Mirko Bibic (Bell Canada), Victor G. Dodig (TELUS), Chris Arsenault (Inovia Capital), and Louis Têtu (Coveo), alongside federal AI Minister Evan Solomon, provincial ministers from Alberta and British Columbia, and Montréal Mayor Soraya Martinez Ferrada.
+## The single number I cared about most: 50/50 builders and buyers
 
-## Three structural announcements that reshaped the Canadian AI map
+According to ALL IN's September 18, 2026 closing release, the fourth edition drew **10,000 attendees from 50 countries** (ISED cited over 8,500 participants from 50+ countries). Honestly, raw crowd size is rarely what makes a conference useful. The detail that jumped out to me was the **50/50 split between AI solution providers and real enterprise adopters** across healthcare, energy, aerospace, and manufacturing, alongside Canada's top 100 AI startups.
 
-Rather than incremental product updates, ALL IN 2026 anchored three major institutional moves—many built directly around **Germany as the 2026 Country of Honour**, represented by Federal Minister Dr. Karsten Wildberger and a delegation of more than 50 German executives:
+Anyone who has tried selling agentic AI to real businesses knows why that ratio matters. When a room is 90% vendors, everyone argues about model weights. When half the room is enterprise CIOs, hospital operators, telecom CEOs (Mirko Bibic of Bell, Victor G. Dodig of TELUS), and industrial buyers, the conversation immediately snaps to **reliability, deterministic guardrails, compute cost, and cybersecurity**.
 
-1. **Canada and Germany back LawZero for safe-by-design AI.** Alongside Yoshua Bengio, Founder and Scientific Director of Montréal-based non-profit LawZero, Minister Solomon and Minister Wildberger announced plans for the Government of Canada and the Federal Government of Germany to invest **CAD 150 million and EUR 100 million**, respectively (reported as roughly $300 million in joint funding), to advance LawZero's **Scientist AI** research programme aimed at trustworthy, transparent, safe-by-design advanced AI.
-2. **A Canadian-led open-source AI consortium.** Mila (the Quebec Artificial Intelligence Institute), Mozilla, and Hypertec announced plans—backed by an initial **$6 million investment** from Mozilla and Hypertec alongside the Government of Canada—to build an open foundation layer so small and medium-sized businesses can adopt local AI systems while retaining control over their technology and data.
-3. **Transatlantic sovereign consolidation.** Organisers highlighted Cohere finalising its business combination agreement with Germany's Aleph Alpha, creating a dual-headquartered entity in **Toronto and Berlin** uniting more than 1,000 employees, alongside a new applied research partnership between Mila and the German Research Center for Artificial Intelligence (DFKI) and the inaugural co-chair meeting of the Canada–Germany **Sovereign Technology Alliance**.
+The speaker slate reflected that exact intersection: Yoshua Bengio (LawZero), Aidan Gomez and Joelle Pineau (Cohere), Hugo Larochelle (Mila), Tulsee Doshi (Google DeepMind), Calista Redmond (NVIDIA), Raffi Krikorian (Mozilla), Marjorie Janiewicz (Mistral), George Osborne (OpenAI), Chris Arsenault (Inovia Capital), and Louis Têtu (Coveo), alongside federal AI Minister Evan Solomon, German Digital Minister Dr. Karsten Wildberger, and Montréal Mayor Soraya Martinez Ferrada.
 
-## Reverse pitches: Solving municipal and clinical bottlenecks first
+## Three moves that actually change the map
 
-One of the sharpest programme designs documented from ALL IN 2026 is its **reverse pitch** structure—where public institutions define operational problems upfront and startups compete on deployable solutions. The 2026 honours went to **Scentroid** (Smart Cities AI Challenge with the City of Toronto), **M2M Tech** (Reinventing Citizen Experience Challenge with the City of Montréal), and **Gray Oncology Solutions** (AI for Real Impact Challenge with Germany's federal digital ministry and the de:hub network).
+Built around **Germany as the 2026 Country of Honour** (with a delegation of 50+ German executives), three announcements stood out from the noise:
 
-## The strategic takeaway
+1. **Canada and Germany commit to LawZero's safe-by-design AI.** Alongside Yoshua Bengio, Founder and Scientific Director of Montréal non-profit LawZero, Canada and Germany announced plans to invest **CAD 150 million and EUR 100 million** respectively (~$300 million combined) into LawZero's **Scientist AI** programme for trustworthy, transparent, safe-by-design AI.
+2. **Mila, Mozilla, and Hypertec form an open-source AI consortium.** Backed by an initial **$6 million** from Mozilla and Hypertec plus federal support, the consortium aims to build an open foundation layer so SMBs can deploy local AI without surrendering control of their data or vendor stack.
+3. **Cohere + Aleph Alpha transatlantic consolidation.** Organisers highlighted Cohere finalising its combination with Germany's Aleph Alpha — creating a dual-headquartered **Toronto and Berlin** enterprise AI company of over 1,000 people — alongside a Mila–DFKI applied research partnership and the inaugural Canada–Germany **Sovereign Technology Alliance** co-chair meeting.
 
-Coming three months after the June 4, 2026 launch of *Canada's National Artificial Intelligence Strategy: AI for All*, ALL IN 2026 clarified Canada's realistic differentiation in the global AI race. Canada is not trying to out-subsidise hyperscaler capex alone; it is pairing world-class research institutions (Mila, LawZero), open-source tooling (Mozilla, Hypertec), enterprise buyers, and bilateral sovereign partnerships with Europe into a middle-power AI architecture built on trust, portability, and real-sector adoption. With the fifth edition already scheduled for **September 22–23, 2027 in Montréal**, ALL IN has cemented itself as an essential stop on the international AI reporting beat.
+## My builder's perspective: Why the "middle-power AI" bet makes sense — and its hardest test
 
-*Primary sources: [Innovation, Science and Economic Development Canada (Canada.ca)](https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/ai-leadership-takes-centre-stage-at-all-in-2026.html) and [CNW / ALL IN 2026](https://www.newswire.ca/news-releases/all-in-2026-marks-a-milestone-for-canada-s-ai-amp-tech-ecosystem-with-10-000-attendees-from-50-countries-846003336.html).*`,
-      zh: `大多数 AI 峰会花两天时间争论榜单跑分与宏大叙事，但 2026 年 9 月在蒙特利尔落幕的 **ALL IN 2026** 释放出的官方公告，呈现的是一套远为务实的产业剧本：由 Scale AI 发起的这场加拿大旗舰 AI 大会，已经成为自主 AI 国际联盟、跨国商业合并与企业级部署落地的正式签约场。
+Building multi-agent software and GPU video/voice infrastructure myself, I think Canada finally found an honest strategic lane at ALL IN 2026. Trying to outspend U.S. hyperscalers one-for-one on raw capex was never realistic. Pairing **open-source foundations** (Mila, Mozilla, Hypertec), **verifiable safety architectures** (LawZero), **enterprise buyers**, and **Canada–Europe commercial scale** (Cohere–Aleph Alpha) actually plays to strengths Canada already owns.
 
-## 商业纪律与规模并重：50/50 的供给方与采购方结构
+I was especially struck by ALL IN's **reverse pitch** format — where cities and ministries put operational bottlenecks on the table first and startups compete on deployable fixes. The 2026 winners — **Scentroid** (City of Toronto Smart Cities AI Challenge), **M2M Tech** (City of Montréal Citizen Experience Challenge), and **Gray Oncology Solutions** (Germany's AI for Real Impact Challenge) — show what happens when procurement starts from a concrete problem instead of an "AI strategy" memo.
 
-根据 ALL IN 2026 于 9 月 18 日发布的闭幕公告，第四届大会吸引了来自 **50 个国家的 10,000 名参会者**（加拿大创新、科学与经济发展部 ISED 通报逾 8,500 名参与者）。比人数更具含金量的是主办方强调的参会结构：**AI 解决方案提供商与企业应用采购方保持 50/50 均衡比例**，覆盖医疗、能源、航空航天与制造业，并与加拿大前 100 家 AI 初创企业同场对接。
+My one big question going into the fifth edition (**September 22–23, 2027 in Montréal**): can the Mila–Mozilla–Hypertec open stack ship developer ergonomics good enough that a five-person startup picks it *on merit*, not just because a grant requires it? As I have learned shipping production agents, developers adopt open sovereign tooling when it is faster, cleaner, and cheaper to run — never because a keynote told them to.
 
-对报道企业级科技的记者来说，这个比例至关重要。纯技术供给方扎堆的会议极易变成内部回音壁；当传统行业 CIO 与产业负责人和模型开发者同坐一堂，议题自然转向真正卡脖子的工程现实——智能体 AI（Agentic AI）的可靠性、世界模型、量子计算协同、算力基础设施与网络安全。
+*Primary sources & official broadcasts: [ISED (Canada.ca)](https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/ai-leadership-takes-centre-stage-at-all-in-2026.html), [CNW / ALL IN 2026](https://www.newswire.ca/news-releases/all-in-2026-marks-a-milestone-for-canada-s-ai-amp-tech-ecosystem-with-10-000-attendees-from-50-countries-846003336.html), [ALL IN Canada Official YouTube](https://www.youtube.com/watch?v=vUCo7-0-YQg), and [Minister Evan Solomon ALL IN 2026 Opening Keynote](https://www.youtube.com/watch?v=V4etWpSIYM0).*`,
+      zh: `作为一名每天写智能体和算力系统的工程师，说句实话：大多数 AI 峰会其实挺让人疲惫的。太多圆桌都在反复念同一套模型跑分图，却绕开了真正决定系统能不能上生产环境的脏活累活——权限边界、审计链路、延迟、数据主权以及客户信任。
 
-演讲嘉宾阵容同样折射出科研、云算力、电信与公共政策的交汇，包括 Yoshua Bengio（LawZero）、Aidan Gomez 与 Joelle Pineau（Cohere）、Hugo Larochelle（Mila）、Tulsee Doshi（Google DeepMind）、Calista Redmond（NVIDIA）、Raffi Krikorian（Mozilla）、Marjorie Janiewicz（Mistral）、George Osborne（OpenAI）、Mirko Bibic（Bell Canada）、Victor G. Dodig（TELUS）等，以及联邦 AI 部长 Evan Solomon、阿省与卑诗省科技部长及蒙特利尔市长 Soraya Martinez Ferrada。
+这也是为什么当我顺着 **ALL IN 2026** 蒙特利尔的官方录像（包括 [联邦 AI 部长 Evan Solomon 的开幕演讲直播](https://www.youtube.com/watch?v=V4etWpSIYM0)）和 Scale AI、ISED 的公开文件一条条往下看时，会觉得这场大会明显不一样。它不像一场拼噱头的 Demo Day，更像一张真正签下跨国并购、开源联盟与主权 AI 资金的产业谈判桌。
 
-## 重塑加拿大 AI 版图的三项结构性发布
+![蒙特利尔会议中心 Palais des congrès 内部大厅，ALL IN 2026 举办地](/blog/all-in-2026-montreal-sovereign-open-source-ai/palais-des-congres-montreal.jpg)
 
-围绕 **2026 年主宾国德国**（由德国联邦数字转型与政府现代化部长 Karsten Wildberger 博士率领逾 50 位企业高管代表团出席），ALL IN 2026 落地了三项标志性合作：
+*蒙特利尔会议中心（Palais des congrès de Montréal）大厅，ALL IN 举办地。摄影：Jean Gagnon，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，来源：Wikimedia Commons。*
 
-1. **加德联合重注 LawZero 安全 AI。** 在蒙特利尔非营利机构 LawZero 创始人兼科学总监 Yoshua Bengio 见证下，加德两国政府宣布计划分别向 LawZero 投入 **1.5 亿加元与 1 亿欧元**（联合公告口径合计约 3 亿资金规模），推进可信、透明、原生安全的 **Scientist AI** 研究计划。
-2. **加拿大主导的开源 AI 联盟。** 魁北克人工智能研究所（Mila）、Mozilla 与 Hypertec 宣布在 Mozilla 与 Hypertec 首批 **600 万资金** 及联邦政府支持下，共同建设开放基础层，帮助中小企业以更低成本部署本地化 AI 系统，并保留对技术与数据的自主控制权。
-3. **跨大西洋自主 AI 整合。** 大会同时见证 Cohere 与德国 Aleph Alpha 敲定业务合并协议，在 **多伦多与柏林** 设立双总部、整合逾 1,000 名员工；Mila 与德国人工智能研究中心（DFKI）建立应用研究伙伴关系；加德 **自主技术联盟（Sovereign Technology Alliance）** 召开首次联合主席会议。
+## 我最看重的一个数字：50/50 的供给方与采购方
 
-## 反向路演：从市政与临床真实痛点倒推技术
+ALL IN 于 2026 年 9 月 18 日发布的闭幕公告显示，第四届大会汇聚了来自 **50 个国家的 10,000 名参会者**（ISED 通报逾 8,500 名参与者）。但在我看来，总人数远没有参会结构有说服力：主办方把 **AI 解决方案提供商与真实企业采购方维持在 50/50 均衡比例**，涵盖医疗、能源、航空航天与制造业，并与加拿大前 100 家 AI 初创企业同场对接。
 
-ALL IN 2026 极具启发性的赛制设计是 **反向路演（Reverse Pitch）**——由市政与行业机构先抛出明确痛点，再筛选可交付方案。2026 年优胜者包括 **Scentroid**（多伦多市智慧城市 AI 挑战赛）、**M2M Tech**（蒙特利尔市重塑市民体验挑战赛）以及 **Gray Oncology Solutions**（与德国联邦数字部及 de:hub 网络合作的真实影响力 AI 挑战赛）。
+凡是把 AI 卖给过真实企业的人都知道这个比例的分量。如果满屋子 90% 都是卖模型的，大家只会聊参数；当屋子里一半坐着医疗机构、传统制造与大型电信掌舵者（如 Bell 的 Mirko Bibic、TELUS 的 Victor G. Dodig），讨论会立刻收束到 **可靠性、确定性护栏、算力成本和网络安全**。
 
-## 行业判断
+嘉宾名单也印证了这种交汇：Yoshua Bengio（LawZero）、Aidan Gomez 与 Joelle Pineau（Cohere）、Hugo Larochelle（Mila）、Tulsee Doshi（Google DeepMind）、Calista Redmond（NVIDIA）、Raffi Krikorian（Mozilla）、Marjorie Janiewicz（Mistral）、George Osborne（OpenAI）、Chris Arsenault（Inovia Capital）与 Louis Têtu（Coveo），以及联邦 AI 部长 Evan Solomon、德国数字部长 Karsten Wildberger 博士和蒙特利尔市长 Soraya Martinez Ferrada。
 
-在加拿大 2026 年 6 月 4 日发布《国家人工智能战略：AI for All》仅三个月后，ALL IN 2026 清晰勾勒出加拿大在全球 AI 竞局中的现实差异化路径：不盲目与超大规模云巨头硬拼资本开支，而是把顶尖研究机构（Mila、LawZero）、开源基础设施（Mozilla、Hypertec）、真实产业买家以及对欧双边自主联盟组合在一起，走出一条强调可信、可控与产业落地的“中等科技强国”路线。随着第五届大会定档 **2027 年 9 月 22–23 日蒙特利尔**，ALL IN 已稳居全球 AI 科技报道的必看日程。`,
+## 真正改写格局的三件事
+
+围绕 **2026 年主宾国德国**（逾 50 位德国企业高管代表团出席），有三项发布跳出了常规会议公关：
+
+1. **加德联合重注 LawZero 安全 AI。** 在 Yoshua Bengio 见证下，加拿大与德国政府宣布计划分别投入 **1.5 亿加元与 1 亿欧元**（合计约 3 亿资金规模），推进 LawZero 原生安全的 **Scientist AI** 研究计划。
+2. **Mila、Mozilla 与 Hypertec 组建开源 AI 联盟。** 在 Mozilla 与 Hypertec 首批 **600 万资金** 及联邦支持下，建设开放基础层，让中小企业能够在保住技术与数据主权的前提下部署本地 AI。
+3. **Cohere 与 Aleph Alpha 跨大西洋合并。** 大会见证 Cohere 与德国 Aleph Alpha 敲定合并协议，设立 **多伦多与柏林** 双总部、整合逾 1,000 名员工；Mila 与德国 DFKI 达成应用研究合作；加德 **自主技术联盟** 召开首次联合主席会议。
+
+## 我的工程视角：为什么“中等强国路线”成立，以及它最难的一关
+
+自己一边写多智能体系统、一边跑 GPU 推理集群，我觉得加拿大在 ALL IN 2026 终于找准了务实定位：跟美国超大规模云巨头拼单一资本开支并不现实，但把 **开源基础层**（Mila、Mozilla、Hypertec）、**可验证安全架构**（LawZero）、**产业真实买家** 以及 **加欧商业体量**（Cohere–Aleph Alpha）绑在一起，打的是加拿大本来就握在手里的王牌。
+
+我个人特别欣赏 ALL IN 的 **反向路演（Reverse Pitch）** 机制——先由多伦多市、蒙特利尔市和德国联邦数字部把真实业务痛点亮出来，再选出可交付的初创方案（2026 优胜者为 **Scentroid**、**M2M Tech** 与 **Gray Oncology Solutions**）。这比写一百份“AI 转型规划书”都实在。
+
+展望定档 **2027 年 9 月 22–23 日蒙特利尔** 的第五届大会，我最想盯紧的问题只有一个：Mila–Mozilla–Hypertec 这套开源基础栈，能不能把开发者体验做到足够好，让一个五人创业团队**发自内心主动选用**，而不是为了拿补贴才勉强接入？做基础设施的都知道，开源主权工具只有更快、更稳、更省钱，开发者才会真正用脚投票。`,
     },
   },
   {
     slug: "fintech-canada-forum-2026-open-finance-ai",
     date: "2026-12-15",
-    readingTime: { en: 6, zh: 6 },
+    readingTime: { en: 7, zh: 7 },
     tags: ["Fintech Canada Forum", "Open Finance", "Enterprise AI", "Payments", "Montréal"],
     coverImage: "/blog/fintech-canada-forum-2026-open-finance-ai/cover.jpg",
+    youtubeId: "X1irT0ROOUQ",
+    videoCaption: {
+      en: "Official video: Opening of the Fintech Forum 2026 (Finance Montréal official YouTube channel). Also see the official Closing session video on Finance Montréal's channel.",
+      zh: "官方视频：2026 加拿大金融科技论坛开幕式（Finance Montréal 官方 YouTube 频道）。",
+    },
     title: {
       en: "Open Finance Meets Enterprise AI: Signals from the 2026 Fintech Canada Forum",
       zh: "开放金融撞上企业级 AI：2026 加拿大金融科技论坛释放的三大信号",
     },
     subtitle: {
-      en: "With 1,400+ financial and technology leaders convening in Montréal, digital Canadian dollar cross-border rails and bank-grade AI infrastructure took centre stage.",
-      zh: "逾 1,400 名金融与科技领袖齐聚蒙特利尔：数字加元跨境清算通道与银行级 AI 基础设施站上舞台中央。",
+      en: "Having built multi-currency Stripe, Airwallex, and CAD/USD ledger rails myself, here is why the 2026 Fintech Canada Forum's shift to digital CAD settlement and CISO-led AI architecture feels overdue — and genuinely practical.",
+      zh: "作为亲手搭过 Stripe、Airwallex 与加元/美元双币账本通道的创业者，我为何觉得 2026 加拿大金融科技论坛转向数字加元跨境清算与银行级 AI 架构，来得恰逢其时。",
     },
     content: {
-      en: `Financial technology in Canada has long lived in a tension between concentrated domestic banking infrastructure and fast-moving startup software. Reviewing the programme and commercial announcements from the **13th edition of the Fintech Canada Forum**, held September 14–15, 2026 at the Fairmont Queen Elizabeth in Montréal, makes clear that those two worlds are no longer talking past each other.
+      en: `If you have ever operated a Canadian tech company that earns in Canadian dollars, pays cloud and GPU bills in U.S. dollars, and integrates payment processors across borders, you feel Canada's banking friction personally every single month. Between foreign-exchange spreads, slow settlement cycles, and legacy bank APIs, Canada's fintech ecosystem has spent years stuck between highly concentrated domestic banks and fast-moving software teams talking past each other.
 
-Organised by **Finance Montréal** (Quebec's financial cluster, founded in 2010 and operator of Station FinTech Montréal) and presented by **Portage**, the 2026 Forum convened **more than 1,400 leaders** across banks, fintech startups, venture investors, researchers, and public policymakers.
+Watching Finance Montréal's official [Opening](https://www.youtube.com/watch?v=X1irT0ROOUQ) and [Closing](https://www.youtube.com/watch?v=3gMoxq7rHBs) sessions and going through the commercial disclosures from the **13th edition of the Fintech Canada Forum** — held September 14–15, 2026 at the **Fairmont The Queen Elizabeth** in Montréal — gave me the strongest sign yet that those two sides have finally started engineering around the same table.
 
-## A two-day agenda mirroring Canada's real financial bottlenecks
+Organised by **Finance Montréal** (founded in 2010 and operator of Station FinTech Montréal) and presented by **Portage**, the Forum drew **more than 1,400 leaders** across national banks, fintech founders, venture investors, researchers, and policymakers.
 
-The structure of the 2026 programme itself acted as an accurate map of where capital and engineering budgets are flowing:
+![Fairmont The Queen Elizabeth hotel in downtown Montréal, host venue of the 2026 Fintech Canada Forum](/blog/fintech-canada-forum-2026-open-finance-ai/fairmont-queen-elizabeth-montreal.jpg)
 
-- **Day 1: Integrated and open finance.** Focused on Canada's shifting regulatory framework, open-finance interoperability, and payment rail modernisation.
-- **Day 2: Artificial intelligence and enterprise infrastructure.** Focused on taking generative and agentic AI out of isolated pilot labs and wiring it into core banking security, underwriting, and customer workflows.
+*Fairmont The Queen Elizabeth in downtown Montréal, host venue for the 2026 Fintech Canada Forum. Photo: Mdavids, [CC0 Public Domain](https://creativecommons.org/publicdomain/zero/1.0/), via Wikimedia Commons.*
 
-The speaker lineup reflected executive-level ownership across incumbents, scale-ups, and frontier AI labs alike: Adam Felesky (Co-Founder and CEO, Portage), Brett Huneycutt (Co-Founder and Chief Product Officer, Wealthsimple), André Boucher (CTO and CISO, National Bank of Canada), Michael Denham (EVP and Vice Chair, National Bank of Canada), Jean-Sébastien Pilon (VP and CISO, Desjardins), Jing Zhuang (Head of FinTech, BMO Capital Markets), Chris Ferron (Visa Canada), Malik Yacoubi (Co-Founder and CEO, Nesto), Lily Hansen-Gillis (Tetra), alongside frontier AI leaders **Joëlle Pineau** (Chief AI Officer, Cohere) and **Marjorie Janiewicz** (Chief Revenue Officer, Mistral AI).
+## Why putting bank CISOs next to frontier AI labs matters
 
-Putting bank CISOs and CTOs on the same slate as frontier model executives reflects a practical reality: in regulated finance, model accuracy is only half the equation; auditability, security posture, and latency inside legacy core systems decide what actually ships.
+The two-day agenda split cleanly along the exact two bottlenecks Canadian fintech builders talk about off the record:
 
-## Commercial announcements: Digital CAD rails and climate-linked lending
+- **Day 1: Integrated and open finance** — regulatory shifts, open-finance interoperability, and modernising payment rails.
+- **Day 2: Artificial intelligence and enterprise infrastructure** — moving generative and agentic AI out of toy demos into core banking security, underwriting, and live customer operations.
 
-Two product announcements tied directly to the 2026 Forum illustrate how Canadian fintech is moving beyond consumer front-ends into plumbing and institutional analytics:
+Look at who actually shared the stage: Adam Felesky (Co-Founder & CEO, Portage), Brett Huneycutt (Co-Founder & CPO, Wealthsimple), André Boucher (CTO & CISO, National Bank of Canada), Michael Denham (EVP & Vice Chair, National Bank), Jean-Sébastien Pilon (VP & CISO, Desjardins), Jing Zhuang (Head of FinTech, BMO Capital Markets), Chris Ferron (Visa Canada), Malik Yacoubi (CEO, Nesto), and Lily Hansen-Gillis (Tetra), right alongside **Joëlle Pineau** (Chief AI Officer, Cohere) and **Marjorie Janiewicz** (CRO, Mistral AI).
 
-1. **Digital Canadian dollars in cross-border payment rails.** **Tetra Digital Group** and **RemitBee** formalised a partnership integrating the Canadian digital dollar (**CADD**) into RemitBee's global payment infrastructure. According to Finance Montréal's release, the integration enables businesses to fund and execute international payments in digital Canadian dollars using RemitBee's foreign-exchange, clearing, and local disbursement network across **more than 100 countries**.
-2. **Data-driven sustainable agri-lending.** **ESGTree** unveiled its **Productivity, Agri-Lending and Emissions Tool**, built to help financial institutions embed agricultural productivity and emissions metrics directly into financing workflows and private-capital climate transition decisions.
+From my own engineering work enforcing hard permission boundaries around financial agents, putting **bank CISOs** next to **frontier AI executives** is the single healthiest sign in that lineup. In finance, prompt engineering does not get you past compliance; deterministic rails, bounded blast radius, and auditable ledgers do.
 
-## Why fintech events are now sovereign-infrastructure forums
+## Two announcements that hit real plumbing instead of consumer buzzwords
 
-Finance Montréal framed the 2026 gathering around competitiveness and economic sovereignty rather than consumer app hype. For builders and analysts studying Canada's financial stack, three conclusions stand out:
+1. **Digital Canadian dollars on 100-country payment rails.** **Tetra Digital Group** and **RemitBee** announced a partnership integrating the Canadian digital dollar (**CADD**) directly into RemitBee's global payment network, enabling businesses to fund and settle international disbursements across **more than 100 countries**.
+2. **Data-driven agri-lending metrics.** **ESGTree** launched its **Productivity, Agri-Lending and Emissions Tool**, wiring agricultural productivity and emissions data directly into lending and private-capital financing workflows.
 
-- **Payment modernisation is unlocking B2B liquidity.** Integrating compliant Canadian-dollar digital settlement directly into 100-country disbursement rails targets the exact cross-border friction Canadian exporters and SMBs pay heavily for today.
-- **AI winners in finance will be platform integrators, not standalone demos.** As Portage's leadership emphasised in the Forum announcement, durable value comes from embedding AI inside trusted, compliant platforms anchored to core customer workflows.
-- **Montréal is leveraging AI density into financial services.** Hosting Fintech Canada Forum in the exact same week as ALL IN Montréal creates a rare overlap where frontier AI researchers (Cohere, Mistral, Mila alumni) and national bank security leaders cross-pollinate in one city.
+## My personal take: What Canadian operators actually need next
 
-*Primary source: [CNW / Finance Montréal — 2026 Fintech Canada Forum](https://www.newswire.ca/news-releases/montreal-at-the-heart-of-financial-innovation-with-the-2026-fintech-canada-forum-853276413.html).*`,
-      zh: `加拿大的金融科技行业长期处在一种张力之中：一边是高度集中的本土银行基础设施，另一边是快速迭代的初创软件团队。审视 2026 年 9 月 14 至 15 日在蒙特利尔伊丽莎白女王费尔蒙酒店举行的 **第 13 届加拿大金融科技论坛（Fintech Canada Forum）** 的议程与商业发布，可以清楚看到这两股力量正在走向深度融合。
+Speaking as a founder who reconciles CAD Stripe sales against USD supplier bills and Bank of Canada FX rates in code, here is how I read the 2026 Forum:
 
-本届论坛由 **Finance Montréal**（成立于 2010 年、运营 Station FinTech Montréal 的魁北克金融产业集群）主办、**Portage** 联合呈现，汇聚了来自银行、金融科技初创企业、投资机构、研究界与监管政策层的 **逾 1,400 名行业领袖**。
+- **B2B FX and settlement is where Canadian fintech can win immediately.** Consumer neo-banking grabs headlines, but small Canadian exporters and SaaS companies bleed margin quietly on cross-border wire fees and card FX markups. Putting regulated CADD settlement into 100-country payout plumbing solves an invoice problem I deal with every week.
+- **Standalone "AI finance apps" will struggle; compliant infrastructure will compound.** Portage's leadership nailed it: winning AI in regulated finance means embedding intelligence inside trusted, auditable platforms that already hold customer workflows and regulatory posture.
+- **The Montréal back-to-back calendar is a quiet superpower.** Running the Fintech Canada Forum in the exact same week as ALL IN Montréal meant Cohere, Mistral, Mila alumni, and national bank security chiefs crossed paths in one city — something Toronto and Vancouver should pay close attention to.
 
-## 两天议程直指加拿大金融基础设施的真实瓶颈
+*Primary sources & official broadcasts: [CNW / Finance Montréal — 2026 Fintech Canada Forum](https://www.newswire.ca/news-releases/montreal-at-the-heart-of-financial-innovation-with-the-2026-fintech-canada-forum-853276413.html), [Opening of the Fintech Forum 2026 (YouTube)](https://www.youtube.com/watch?v=X1irT0ROOUQ), and [Closing of the Fintech Forum 2026 (YouTube)](https://www.youtube.com/watch?v=3gMoxq7rHBs).*`,
+      zh: `只要你在加拿大实际运营过一家科技公司——一边收加元货款，一边用美元付云服务和 GPU 算力账单，再把跨境支付通道接进财务系统——你每个月都会切身体会到加拿大金融基础设施的摩擦。高昂的汇兑点差、缓慢的结算周期和陈旧的银行接口，让本土金融科技圈很多年来一直处于“大行和初创公司各说各话”的割裂状态。
 
-2026 年论坛的双日结构本身就是一份精准的工程与资本流向图：
+看完 Finance Montréal 官方发布的 [2026 开幕式](https://www.youtube.com/watch?v=X1irT0ROOUQ) 与 [闭幕式录像](https://www.youtube.com/watch?v=3gMoxq7rHBs)，再对照 **第 13 届加拿大金融科技论坛（Fintech Canada Forum，2026 年 9 月 14–15 日，蒙特利尔伊丽莎白女王费尔蒙酒店）** 的商业发布，我第一次很明确地感觉到：这两股力量终于坐到同一张工程桌前了。
 
-- **第一天：嵌入式与开放金融（Integrated and Open Finance）。** 聚焦加拿大监管框架演进、开放金融数据互通以及支付清算通道现代化。
-- **第二天：人工智能与企业级基础设施。** 聚焦如何把生成式与智能体 AI 从孤立的实验沙盒里搬出来，真正接入银行核心安全、风控与客户流程。
+本届论坛由 **Finance Montréal**（运营 Station FinTech Montréal）主办、**Portage** 联合呈现，汇聚了来自全国性银行、金融科技创业者、投资人与监管层的 **逾 1,400 名行业领袖**。
 
-嘉宾名单覆盖了传统大行、本土明星独角兽与前沿 AI 实验室的核心决策层：Adam Felesky（Portage 联合创始人兼 CEO）、Brett Huneycutt（Wealthsimple 联合创始人兼 CPO）、André Boucher 与 Michael Denham（加拿大国家银行高管）、Jean-Sébastien Pilon（Desjardins 首席信息安全官）、Jing Zhuang（BMO 资本市场金融科技负责人）、Chris Ferron（Visa Canada）、Malik Yacoubi（Nesto CEO）、Lily Hansen-Gillis（Tetra），以及来自前沿 AI 机构的 **Joëlle Pineau**（Cohere 首席 AI 官）与 **Marjorie Janiewicz**（Mistral AI 首席营收官）。
+![蒙特利尔市中心伊丽莎白女王费尔蒙酒店，2026 加拿大金融科技论坛主会场](/blog/fintech-canada-forum-2026-open-finance-ai/fairmont-queen-elizabeth-montreal.jpg)
 
-让大型银行的 CISO、CTO 与大模型企业高管同台对话，说明在强监管金融场景里，模型精度只占一半——可审计性、安全边界以及在传统核心系统里的稳定交付，才是决定产品能否上线的生死线。
+*蒙特利尔市中心伊丽莎白女王费尔蒙酒店（Fairmont The Queen Elizabeth），2026 加拿大金融科技论坛举办地。摄影：Mdavids，[CC0 公有领域](https://creativecommons.org/publicdomain/zero/1.0/)，来源：Wikimedia Commons。*
 
-## 商业发布：数字加元跨境通道与气候农业信贷工具
+## 为什么把银行 CISO 和前沿大模型高管请上同一个舞台很关键
 
-伴随本届论坛公布的两项产品合作，体现出加拿大金融科技正在从 C 端界面转向底层清算管道与机构级数据引擎：
+两天的议程几乎精准踩中了圈内私下讨论最多的两个真痛点：
 
-1. **数字加元接入跨境支付网络。** **Tetra Digital Group** 与 **RemitBee** 宣布达成合作，将加拿大数字美元/数字加元（**CADD**）集成至 RemitBee 的全球支付基础设施。据 Finance Montréal 公告，该整合支持企业以数字加元为国际付款提供资金并完成结算，借助 RemitBee 的外汇、清算与本地派发能力覆盖 **超过 100 个国家**。
-2. **可持续农业信贷的数据化。** **ESGTree** 发布了 **生产力、农业信贷与碳排放工具（Productivity, Agri-Lending and Emissions Tool）**，帮助金融机构把农业产出效率与碳排放指标直接嵌入融资审批与气候转型资本配置流程。
+- **第一天：嵌入式与开放金融** — 监管框架变化、开放金融互通与支付清算通道现代化。
+- **第二天：人工智能与企业级基础设施** — 把生成式与智能体 AI 从演示沙盒里搬出来，接入银行核心安全、风控与生产流程。
 
-## 为什么金融科技峰会正变成经济主权议题
+看一眼嘉宾名单就能感受到分量：Adam Felesky（Portage CEO）、Brett Huneycutt（Wealthsimple 联合创始人兼 CPO）、André Boucher 与 Michael Denham（加拿大国家银行高管）、Jean-Sébastien Pilon（Desjardins 首席信息安全官）、Jing Zhuang（BMO 资本市场金融科技负责人）、Chris Ferron（Visa Canada）、Malik Yacoubi（Nesto CEO）、Lily Hansen-Gillis（Tetra），与前沿 AI 代表 **Joëlle Pineau**（Cohere 首席 AI 官）及 **Marjorie Janiewicz**（Mistral AI 首席营收官）同场对话。
 
-Finance Montréal 将 2026 论坛明确置于“竞争力与经济主权”的高度，而非早年的消费级 App 狂欢。对于研究加拿大金融科技栈的创业者与分析师而言，三个趋势值得持续跟踪：
+我自己做过金融与自动化账本智能体的权限硬隔离，很清楚把**大行 CISO**和**前沿模型负责人**放在同一张议程表上意味着什么：在强监管金融场景里，写再漂亮的提示词也过不了合规审核，真正能上线的只有确定性通道、受控爆炸半径和可审计账本。
 
-- **支付现代化正在释放 B2B 跨境效率。** 合规数字加元直连百国清结算网络，精准切中加拿大出口商与中小企业长期承受的高额汇兑与结算摩擦。
-- **金融 AI 的胜出者属于平台整合者，而非单点演示工具。** 正如 Portage 管理层所强调，真正可持续的价值来自把 AI 深度嵌入值得信赖、契合客户核心需求的合规平台。
-- **蒙特利尔正在把 AI 人才密度转化为金融产业红利。** Fintech Canada Forum 与 ALL IN 蒙特利尔在同一周衔接举办，让前沿模型研究力量与全国性银行安全架构师在同一座城市形成罕见的跨界共振。`,
+## 两项直击底层管道的商业发布
+
+1. **数字加元接入百国跨境清算网络。** **Tetra Digital Group** 与 **RemitBee** 宣布将数字加元（**CADD**）直接整合进 RemitBee 全球支付网络，让企业能以数字加元覆盖 **超过 100 个国家** 的跨境资金结算与本地派发。
+2. **可持续农业信贷数据引擎。** **ESGTree** 推出 **生产力、农业信贷与碳排放工具**，将农业效率与碳排放数据直接嵌入银行信贷与私募气候资本决策流程。
+
+## 我的个人判断：加拿大创业公司接下来真正需要什么
+
+作为一名天天在代码里把 Stripe 加元营收、Airwallex 美元账单和加拿大央行汇率做自动对账的创始人，我对这届论坛有三点切身感受：
+
+- **B2B 跨境汇兑与清结算，是加拿大金融科技最容易立刻见效的突破口。** C 端新银行故事好听，但加拿大中小科技与出口企业真正流血的地方是隐形电汇费和卡汇兑加价。把合规 CADD 直接接进百国派发通道，解决的是我每周都会碰到的真实账单问题。
+- **单点“AI 理财 App”很难活下来，合规平台里的嵌入式 AI 才会复利。** Portage 管理层点得很透：金融 AI 的护城河不在炫酷 Demo，而在把能力嵌进已经赢得客户信任与监管背书的核心工作流里。
+- **蒙特利尔“一周双会”的排期非常聪明。** 把 Fintech Canada Forum 和 ALL IN 蒙特利尔排在同一周，让 Cohere、Mistral、Mila 体系和大行安全负责人自然交集在同一座城市——这种密度，非常值得多伦多和温哥华借鉴。`,
     },
   },
   {
@@ -245,166 +293,168 @@ Finance Montréal 将 2026 论坛明确置于“竞争力与经济主权”的�
     readingTime: { en: 6, zh: 6 },
     tags: ["Innovate Canada", "Tech Ecosystems", "Québec City", "Business Events", "Innovation Policy"],
     coverImage: "/blog/innovate-canada-2026-global-tech-summit-playbook/cover.jpg",
+    youtubeId: "hGaz1XN5BRw",
+    videoCaption: {
+      en: "Official video: Innovate Canada — Where Global Business Meets Canadian Innovation (Destination Canada official YouTube channel).",
+      zh: "官方视频：Innovate Canada — 全球商业领袖与加拿大创新生态相遇之处（加拿大旅游局 Destination Canada 官方 YouTube 频道）。",
+    },
     title: {
       en: "Inside the $47 Billion Playbook: How Innovate Canada 2026 Pitched Seven Tech Hubs to Global Organisers",
       zh: "470 亿加元背后的生态打法：Innovate Canada 2026 如何向全球峰会主办方推介加拿大七大科技枢纽",
     },
     subtitle: {
-      en: "Destination Canada's September 2026 Québec City showcase brought conference leaders from Google, IEEE, Informa, and Women in Tech Global face-to-face with seven Canadian innovation cities.",
-      zh: "加拿大旅游局 2026 年 9 月在魁北克城举办的闭门计划，把 Google、IEEE、Informa 与 Women in Tech Global 的大会决策者直接带到加拿大七大科技城市面前。",
+      en: "Why I think Canada's decision to stop letting cities bid against each other — and pitch seven specialised tech hubs together in Québec City — is one of the smartest quiet moves in Canadian tech.",
+      zh: "为什么我觉得加拿大让七座城市告别内耗、在魁北克城以协同网络向 Google 与 IEEE 推介各自专长，是近年来加拿大科技生态最聪明的一次低调出牌。",
     },
     content: {
-      en: `Most people experience a major technology conference from the keynote hall or the expo floor. Rarely do we examine the upstream economic machinery that decides *which country* wins the right to host those flagship conferences in the first place.
+      en: `When most founders think about tech conferences, we think about the badge, the expo floor, or whether a panel was worth skipping two hours of coding. Almost nobody looks one layer upstream at the fierce international competition that decides **which country** lands flagship conferences like Web Summit, IEEE symposia, or major global AI summits in the first place.
 
-Destination Canada's September 2026 announcement for **Innovate Canada**—held **September 8–10, 2026 in Québec City** in partnership with **Québec International**—offers a rare look into that upstream competition and the hard numbers behind Canada's national tech-events strategy.
+Watching Destination Canada's official Innovate Canada overview and reading the release for **Innovate Canada 2026** — hosted **September 8–10, 2026 in Québec City** with **Québec International** — opened my eyes to how large that upstream machinery actually is, and why Canada's newest tactic is smarter than the usual city-by-city pitch.
 
-## A $47 billion industry hidden in plain sight
+![Centre des congrès de Québec exterior with Quebec flags](/blog/innovate-canada-2026-global-tech-summit-playbook/centre-des-congres-quebec.jpg)
 
-According to Destination Canada, Canada's business events industry generates approximately **$47 billion in direct economic impact** and supports **more than 240,000 jobs**, with visiting delegates accounting for roughly **81%** of that total impact. Across the broader visitor economy, Destination Canada reported **$140.5 billion in visitor spending in 2025**, supporting over 280,000 businesses across 5,000 communities, with revenues projected to grow to **$177 billion by 2030**.
+*Centre des congrès de Québec in Québec City, host city of Innovate Canada 2026. Photo: Tony Webster, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.*
 
-Yet the strategic argument behind Innovate Canada goes well beyond hotel rooms and convention-centre rentals. As Destination Canada framed the thesis: *where an event takes place shapes what that event makes possible.* International tech associations do not pick a host city merely for ballroom square footage; they choose ecosystems that supply keynote researchers, enterprise site visits, investment counterparties, and applied-technology credibility.
+## A $47 billion economic engine hiding in plain sight
 
-## Seven Canadian hubs pitching as one connected network
+According to Destination Canada, Canada's business events sector generates roughly **$47 billion in direct economic impact** and supports **more than 240,000 jobs**, with visiting delegates accounting for about **81%** of that total. Across the broader visitor economy, Destination Canada logged **$140.5 billion in 2025 spending** across 280,000+ businesses in 5,000 communities, projected to hit **$177 billion by 2030**.
 
-For its 2026 applied-technology edition, Destination Canada convened senior international association and corporate event decision-makers from organisations including **Google, Informa, IEEE Communications Society, INFORMS, and Women in Tech Global**.
+What resonated with me wasn't the tourism math — it was Destination Canada's framing: *where an event takes place shapes what that event makes possible.* Serious technical societies do not pick a city just because a convention hall has carpet and Wi-Fi. They pick cities where delegates can walk out of a keynote and visit real labs, optics plants, AI institutes, and engineering teams.
 
-Rather than forcing Canadian cities to bid against one another in isolation, Innovate Canada united **seven Canadian technology hubs** at the same table:
+## Seven cities finally pitching as one connected network
 
-- **Vancouver**
-- **Calgary**
-- **Edmonton**
-- **Toronto**
-- **Ottawa**
-- **Montréal**
-- **Québec City**
+For its September 2026 applied-technology edition, Destination Canada brought international event leaders from **Google, Informa, IEEE Communications Society, INFORMS, and Women in Tech Global** directly to Québec City — and instead of letting Canadian cities undercut each other, put **seven Canadian tech hubs** at the same table:
 
-Delegates engaged directly with Canadian capabilities across **artificial intelligence, quantum technology, cybersecurity, telecommunications, digital infrastructure, and emerging technologies**. On the ground in Québec City, curated company visits showcased applied industrial and consumer tech in action at **OMY Laboratoires**, **OPTEL Group**, and **Lü Interactive**—demonstrating how optical/traceability engineering, AI-driven formulation, and interactive environments operate outside the familiar Toronto–Vancouver narrative.
+- **Vancouver**, **Calgary**, **Edmonton**, **Toronto**, **Ottawa**, **Montréal**, and **Québec City**.
 
-## Why the "networked hubs" model matters for founders and tech media
+Across three days covering **AI, quantum technology, cybersecurity, telecom, and digital infrastructure**, delegates toured working Québec City companies — **OMY Laboratoires**, **OPTEL Group**, and **Lü Interactive** — seeing applied optical traceability, AI-assisted formulation, and interactive hardware well outside the familiar Toronto–Vancouver corridor.
 
-Evaluating Canada's tech landscape from Coast to Coast reveals a structural strength that single-city rankings routinely miss:
+## My personal take: Why this matters to small Canadian builders like us
 
-1. **Specialised regional clusters beat generic pitch decks.** Vancouver brings quantum spin-outs and Pacific trade; Edmonton and Montréal anchor world-leading fundamental AI research; Ottawa drives telecom and defence/dual-use SaaS; Toronto anchors enterprise capital and fintech; Calgary scales industrial and energy AI; Québec City pairs optics, photonics, and applied industrial engineering.
-2. **Global conferences are long-term foreign-investment funnels.** When technical bodies like IEEE Communications Society or INFORMS bring thousands of researchers and corporate executives into a Canadian city, the resulting research collaborations, hiring pipelines, and cross-border supplier contracts compound for years after the closing banner comes down.
-3. **Media and independent analysts have a bigger role to play.** As international organisers evaluate Canada's seven hubs, rigorous independent coverage of what Canadian builders are actually shipping—grounded in verifiable data rather than boosterism—becomes essential market infrastructure.
+Working across teams in Vancouver, Toronto, and Montréal, I have always felt that Canada's biggest branding flaw is pretending we have only one or two tech cities. In reality, each hub has a sharp, complementary edge:
 
-*Primary source: [CNW / Destination Canada — Innovate Canada 2026](https://www.newswire.ca/fr/news-releases/innovate-canada-connects-global-event-leaders-with-canada-s-technology-ecosystem-848272501.html).*`,
-      zh: `大多数人认识一场大型科技大会，是从主会场演讲和展位开始的，但很少有人关注更上游的竞争机制：**到底是什么决定了全球顶级科技峰会选择落户哪一个国家？**
+- **Vancouver** for Pacific trade, quantum spin-outs, and applied AI;
+- **Edmonton and Montréal** for deep fundamental AI research;
+- **Ottawa** for telecom, defence, and enterprise SaaS;
+- **Toronto** for capital markets and fintech scale;
+- **Calgary** for industrial and energy-sector AI;
+- **Québec City** for photonics, optics, and industrial traceability.
 
-2026 年 9 月，加拿大旅游局（Destination Canada）携手 **Québec International** 在 **魁北克城** 举办的 **Innovate Canada（2026 年 9 月 8–10 日）** 官方公告，恰好揭示了这场隐形竞争背后的国家级打法与硬核数据。
+Pitching those seven hubs as one coordinated menu makes Canada vastly harder to beat when global organisations like IEEE or Informa pick a multi-year North American host. And there is a selfish reason I care as a founder and independent tech writer: **when world-class technical conferences land in Canada, local startups get global buyers and research partners without burning $15,000 in U.S. travel and booth fees.** The flip side is that international organisers only trust what they can verify — which is exactly why independent, primary-source reporting on what Canadian builders are genuinely shipping matters so much.
 
-## 藏在视野之外的 470 亿加元产业
+*Primary source & official video: [CNW / Destination Canada — Innovate Canada 2026](https://www.newswire.ca/fr/news-releases/innovate-canada-connects-global-event-leaders-with-canada-s-technology-ecosystem-848272501.html) and [Destination Canada Official YouTube](https://www.youtube.com/watch?v=hGaz1XN5BRw).*`,
+      zh: `大多数创业者想到科技大会，脑海里浮现的是胸牌、展位，或者某场圆桌值不值得放下两小时代码去听。很少有人会往上游多看一层：**到底是什么机制，决定了 Web Summit、IEEE 国际通信大会这类旗舰峰会最终落户哪一个国家？**
 
-据加拿大旅游局披露，加拿大商务会展产业每年创造约 **470 亿加元直接经济影响**、支撑 **超过 24 万个就业岗位**，其中外来参会访客贡献了约 **81%** 的总影响力。放眼更广泛的旅游访客经济，2025 年访客消费总额达到 **1,405 亿加元**，覆盖全国 5,000 个社区的 28 万余家企业，预计到 **2030 年将增至 1,770 亿加元**。
+看完加拿大旅游局（Destination Canada）的官方短片，再细读 **Innovate Canada 2026（2026 年 9 月 8–10 日，魁北克城，与 Québec International 合办）** 的公告，我才直观感受到这套上游“抢会机器”的体量，以及加拿大这次最聪明的一个打法转变。
 
-但 Innovate Canada 真正的核心命题远不止酒店入住率与展馆租金。正如主办方提出的逻辑：**会议在哪里举办，决定了这场会议能催生什么。** 国际顶级科技学会与跨国峰会主办方挑选东道主，看重的绝不仅仅是宴会厅面积，而是当地能否提供顶尖学者、企业实地参访、资本对接与真实的技术纵深。
+![魁北克会议中心 Centre des congrès de Québec 外景](/blog/innovate-canada-2026-global-tech-summit-playbook/centre-des-congres-quebec.jpg)
 
-## 七大科技城市告别单打独斗，以协同网络出海
+*魁北克城会议中心（Centre des congrès de Québec），Innovate Canada 2026 东道主城市。摄影：Tony Webster，[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)，来源：Wikimedia Commons。*
 
-在 2026 年聚焦“应用技术”的专场中，加拿大旅游局邀请了来自 **Google、Informa、IEEE 通信学会（IEEE Communications Society）、INFORMS 以及 Women in Tech Global** 等机构的资深国际会展与行业组织决策者。
+## 藏在日常视野之外的 470 亿加元引擎
 
-不同于以往各城市各自为战的竞标模式，Innovate Canada 将加拿大 **七大科技枢纽** 统一呈现在同一张谈判桌上：
+据加拿大旅游局统计，加拿大商务会展产业每年带来约 **470 亿加元直接经济影响**、支撑 **超过 24 万个就业岗位**，外来访客贡献约 **81%**。放到更广泛的访客经济里，2025 年消费总额达 **1,405 亿加元**（覆盖 5,000 个社区的 28 万余家企业），预计 **2030 年增至 1,770 亿加元**。
 
-- **温哥华**
-- **卡尔加里**
-- **埃德蒙顿**
-- **多伦多**
-- **渥太华**
-- **蒙特利尔**
-- **魁北克城**
+不过真正让我点头的不是文旅账，而是他们提出的那句话：**会议在哪里举办，决定了这场会议能催生什么。** 真正硬核的技术学会不会因为展馆地毯新、Wi-Fi 快就签合同；他们看重的是走出主会场半小时内，能不能实地探访顶尖实验室、光学工厂和正在交付产品的工程团队。
 
-三天议程围绕 **人工智能、量子技术、网络安全、通信、数字基础设施与新兴技术** 展开深度对接，并在魁北克城安排了对 **OMY Laboratoires、OPTEL Group 和 Lü Interactive** 的实地技术考察，向国际主办方直观展示多伦多与温哥华之外，加拿大在光学溯源工程、AI 配方研发与交互式空间技术上的硬实力。
+## 七座城市终于告别内耗，以一张网对外出牌
 
-## “多枢纽网络”对创业者与科技媒体的启示
+2026 年应用技术专场直接请来了 **Google、Informa、IEEE 通信学会、INFORMS 以及 Women in Tech Global** 的全球会展决策者，没有让各市互相压价内卷，而是把 **加拿大七大科技枢纽** 放上同一张桌面：
 
-把视角拉通加拿大东西海岸，能看到单一城市榜单常常忽略的结构性优势：
+- **温哥华、卡尔加里、埃德蒙顿、多伦多、渥太华、蒙特利尔、魁北克城**。
 
-1. **专业化区域集群胜过泛泛而谈的城市宣传册。** 温哥华连接太平洋资本与量子衍生企业，埃德蒙顿与蒙特利尔稳居基础 AI 研究高地，渥太华深耕通信与企业级 SaaS，多伦多汇聚金融与创投资本，卡尔加里加速能源与工业 AI，魁北克城则拥有深厚的光学、光子与工业工程积淀。
-2. **国际峰会本质上是长期外资与科研合作漏斗。** 当 IEEE 或 INFORMS 这样的权威技术组织把数千名学者与企业高管带入加拿大城市，由此引发的联合研究、跨国招聘与供应链合作会在会议闭幕后持续发酵多年。
-3. **独立、硬核的科技报道是生态基础设施的一部分。** 当全球主办方评估加拿大七大枢纽时，基于可核查一手数据、客观呈现加拿大建设者真实进展的科技报道，本身就是提升国际信任度的关键拼图。`,
+三天议程横跨 **AI、量子技术、网络安全、通信与数字基础设施**，并组织代表团实地探访了 **OMY Laboratoires、OPTEL Group 与 Lü Interactive** 三家魁北克城本地企业，让国际主办方在多伦多和温哥华之外，亲眼看到光学溯源、AI 配方研发与交互硬件的真实工程实力。
+
+## 我的个人看法：为什么这对加拿大中小科技团队极其重要
+
+经常往返和对接温哥华、多伦多与蒙特利尔的同行，我一直觉得加拿大科技品牌过去吃亏在“总让人以为全国只有一两座科技城”。其实七大枢纽刚好拼出一张高度互补的地图：温哥华占太平洋资本与量子衍生企业，埃德蒙顿与蒙特利尔稳居基础 AI 高地，渥太华强在通信与企业 SaaS，多伦多有金融与创投体量，卡尔加里深耕能源工业 AI，魁北克城手握光子光学与工业工程。
+
+把七座城打包成一个协同菜单对外推介，加拿大在抢全球顶级技术峰会时的筹码会厚实得多。对我自己这样的中小科技创始人来说，这里还有一层非常现实的好处：**每多一场世界级技术大会落户加拿大，本地创业团队就能省下动辄上万美元的赴美差旅和展位预算，在家门口对接国际客户与科研伙伴。** 当然，国际主办方不会轻信宣传册——这也正是为什么客观、可核查、基于一手数据的加拿大独立科技报道，本身就在替整个生态建立国际信用。`,
     },
   },
   {
     slug: "c2-montreal-creative-tech-ai-commerce-summit",
     date: "2026-12-08",
-    readingTime: { en: 6, zh: 6 },
+    readingTime: { en: 7, zh: 7 },
     tags: ["C2 Montréal", "Creative Tech", "AI Commerce", "Sustainability", "Montréal"],
     coverImage: "/blog/c2-montreal-creative-tech-ai-commerce-summit/cover.jpg",
+    youtubeId: "3NlqmiweF_0",
+    videoCaption: {
+      en: "Official video: C2 Montréal — A business conference, only different (C2 Montréal official YouTube channel).",
+      zh: "官方视频：C2 Montréal — 一场与众不同的商业与创意科技峰会（C2 Montréal 官方 YouTube 频道）。",
+    },
     title: {
       en: "C2 Montréal and the Economics of Creative-Tech Summits: AI, Sustainability, and Public Backing",
       zh: "C2 Montréal 与创意科技峰会的经济学：AI 商业化、可持续转型与公共资本背书",
     },
     subtitle: {
-      en: "Founded with Cirque du Soleil and backed by over $1.34 million in Quebec public funding in 2025, C2 Montréal built a distinct blueprint for mixing AI, industrial leadership, and experiential design.",
-      zh: "由太阳马戏团参与创办、2025 年获魁北克省政府逾 134 万加元资助——C2 Montréal 为全球科技峰会提供了一套融合 AI、产业巨头与体验设计的独特蓝本。",
+      en: "Why an engineer who usually skips theatrical conferences actually respects C2 Montréal's Cirque du Soleil DNA, Braindate matching, and $1.35M provincial backing.",
+      zh: "作为一个平时最怕花哨舞台秀的工程师，为什么我反而认可 C2 Montréal 的太阳马戏团基因、Braindate 精准配对与魁北克 135 万加元公共背书。",
     },
     content: {
-      en: `Standard technology conferences follow a predictable formula: rows of folding chairs, twenty-minute panel talks, and badge-scanning booths. Since its founding in 2012 in collaboration with **Cirque du Soleil**, **C2 Montréal** has operated as Canada's most prominent counter-experiment—testing whether interactive labs, cross-disciplinary programming, and experiential staging produce stronger business outcomes than conventional trade shows.
+      en: `I will admit my bias upfront: whenever a business conference advertises itself as "experiential," my engineering instinct is to assume the production budget ate the substance. Most of us have sat through way too many dimly lit keynotes that sound inspiring for twenty minutes and leave you with zero actionable ideas once the lights come back on.
 
-Examining the official programming releases for its **13th edition** at the **Grand Quay of the Port of Montréal** and the Government of Quebec's **May 2025 public funding announcement** for its **14th edition** reveals why C2 Montréal remains a closely studied model across the global events and creative-technology sector.
+So when I dug into **C2 Montréal** — watching its official showcase video and reading through both the **13th edition** programming at the **Grand Quay of the Port of Montréal** and the Government of Quebec's **May 2025 funding release** for its **14th edition** — I went looking for fluff. What I found instead was a surprisingly disciplined commercial design built with **Cirque du Soleil** back in 2012 that actually solves the biggest failure mode of conventional tech events.
 
-## Scale, format, and conversion metrics
+![Grand Quai du Port de Montréal waterfront venue, home of C2 Montréal](/blog/c2-montreal-creative-tech-ai-commerce-summit/grand-quai-montreal.jpg)
 
-According to C2 International Inc., C2 Montréal convenes **more than 5,000 participants from over 60 countries and more than 30 industries** across three days, featuring **more than 100 international experts** in **over 40 conferences, hands-on labs, coaching workshops, master classes, and braindate sessions**.
+*Grand Quai du Port de Montréal on the St. Lawrence waterfront, host venue for C2 Montréal. Photo: Jean Gagnon, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.*
 
-Organisers report that **one in four participants** experiences an increase in business opportunities stemming from conversations initiated at the event. Rather than treating networking as an accidental hallway byproduct, C2 builds structured small-group labs and curated peer-matching sessions directly into the core schedule.
+## The format fix: Engineering serendipity instead of praying for hallway luck
 
-## Where creative programming intersects hard industrial and AI questions
+According to C2 International Inc., C2 Montréal convenes **more than 5,000 participants from over 60 countries and 30+ industries** across three days, featuring **over 100 international experts** across **40+ conferences, hands-on labs, coaching workshops, master classes, and Braindate sessions**.
 
-What makes C2 Montréal compelling from a technology-reporting perspective is the breadth of institutional partners and substantive topics sharing one waterfront venue. Partners listed on the 13th edition spanned **Mila** (Quebec's AI institute), **Bombardier**, **AtkinsRéalis**, **BRP**, **Power Corporation of Canada**, **KPMG**, **Fasken**, **Cirque du Soleil**, the **Cree Nation Government**, the **Government of Quebec**, and the **City of Montréal**.
+The stat that made me pause is conversion: organisers report that **one in four participants** sees an increase in business opportunities coming directly out of conversations started at C2. Why? Because instead of leaving networking to awkward coffee lines, C2 turns peer matching into structured small-group labs and topic-based Braindates. As someone who builds software systems, I respect treating networking as a matching problem rather than hoping luck does the work.
 
-The 13th edition organised its agenda around three cross-cutting themes—**Experiential & Immersive**, **Sustainability & Innovation**, and **AI & Commerce**—pairing creative directors with aerospace CEOs, indigenous leaders, and AI ethics labs:
+## Surprising depth under the creative staging
 
-- **Energy transition and governance:** Cree Nation Grand Chief **Mandy Gull-Masty** joined renewable-energy strategy leaders to examine decision-making power, indigenous partnership, and societal stakes in the clean-energy transition.
-- **Industrial transformation:** Bombardier President and CEO **Éric Martel** and executive leadership unpacked brand reinvention and strategic positioning for legacy industrial manufacturers.
-- **Cognitive technology and AI ethics:** Dedicated labs and interactive sessions—including stage challenges on artificial intelligence and ethics, plus small-group workshops examining privacy, self-determination, and cognitive technology—pushed business executives beyond surface-level AI hype.
-- **Circular architecture and experiential media:** Sessions brought together circular-building architects (Rotor, BC architects & studies & materials) alongside experiential leaders from Netflix, Snapchat, and NASA's Jet Propulsion Laboratory.
+What really disarmed my skepticism was the partner and speaker roster sharing the Grand Quay waterfront. Alongside Cirque du Soleil and the City of Montréal, the 13th edition paired **Mila** (Quebec's AI institute) with heavy-industry and institutional leaders including **Bombardier**, **AtkinsRéalis**, **BRP**, **Power Corporation of Canada**, **KPMG**, **Fasken**, and the **Cree Nation Government**.
 
-## Public backing for creative-tech convening power
+Its three core tracks — **Experiential & Immersive**, **Sustainability & Innovation**, and **AI & Commerce** — forced unusual collisions:
 
-In **May 2025**, during C2 Montréal's 14th edition at the Grand Quay, Quebec's Minister of Culture and Communications **Mathieu Lacombe** announced **$1,349,500 in provincial funding** for the event. The government highlighted C2 Montréal as a flagship showcase propelling Quebec's cultural, creative, and innovative enterprises into international markets.
+- **Energy governance:** Cree Nation Grand Chief **Mandy Gull-Masty** debating decision-making power and Indigenous partnership in the clean-energy transition.
+- **Industrial reinvention:** Bombardier President & CEO **Éric Martel** dissecting brand and strategy shifts for legacy aerospace manufacturing.
+- **Cognitive tech and AI ethics:** Small-group labs tackling privacy, self-determination, and AI governance alongside enterprise commerce teams.
+- **Circular design and media:** Circular architects (Rotor, BC architects) sharing a venue with experiential teams from Netflix, Snapchat, and NASA's Jet Propulsion Laboratory.
 
-## What tech conference builders can learn from C2's blueprint
+In **May 2025**, during C2 Montréal's 14th edition at the Grand Quay, Quebec Culture and Communications Minister **Mathieu Lacombe** announced **$1,349,500 in provincial funding**, explicitly positioning the summit as an international export showcase for Quebec's creative and technology enterprises.
 
-Even as large global conferences face rising production costs and shifting corporate travel budgets, C2 Montréal demonstrates three durable lessons for anyone building or covering next-generation tech summits:
+## My personal take: The lesson pure tech conferences keep missing
 
-1. **Interdisciplinary collision beats siloed tracks.** Putting AI researchers from Mila in the same programme as aerospace manufacturers, clean-energy leaders, and digital-media studios surfaces commercial use cases that single-vertical developer conferences miss.
-2. **Participatory formats drive higher retention.** Small-group labs, coaching workshops, and structured braindates turn passive attendees into active problem-solvers.
-3. **Public–private alignment sustains flagship convening.** Just as PacifiCan backed Web Summit Vancouver and ISED anchored ALL IN, Quebec's $1.35 million commitment reflects a clear policy view: world-class summits act as export engines for local creative and technical talent.
+Having tracked Canadian tech summits from Vancouver to Montréal, here is my honest takeaway on why C2 Montréal has survived over a decade while flashier conferences faded:
 
-*Primary sources: [CNW / C2 International Inc. — 13th Edition Programming](https://www.newswire.ca/fr/news-releases/a-dynamic-lineup-for-the-13th-edition-of-c2-montreal-867192946.html) and [CNW / Government of Quebec — May 2025 C2 Montréal Funding](https://www.newswire.ca/fr/news-releases/festivals-et-evenements-de-la-saison-printaniere-2025-plus-de-1-3-m-a-c2-montreal-866256541.html).*`,
-      zh: `传统的科技峰会往往遵循一套高度固化的模板：成排折叠椅、二十分钟圆桌对谈、外加扫胸牌的展位。自 2012 年与 **太阳马戏团（Cirque du Soleil）** 联合创办以来，**C2 Montréal** 一直是加拿大最具代表性的反向实验——验证交互式工作坊、跨学科议程与沉浸式舞台设计，是否能比传统商展产生更高的商业转化。
+- **Echo chambers kill real product insight.** Developer-only conferences are great for API ergonomics, but terrible for discovering what a Bombardier executive, an Indigenous energy leader, or a creative director will actually pay to solve. Forcing Mila AI researchers into workshops with industrial CEOs surfaces real commercial demand.
+- **Passive seating is broken.** Nobody flies across the continent anymore just to watch a panel they could stream at 1.5x speed on YouTube. Participatory labs and topic-matched Braindates give people a reason to actually show up in person.
+- **Creative production works *only* when backed by real buyers.** C2 pulls off its Cirque du Soleil heritage because enterprise partners and public backing (like Quebec's $1.35M commitment) anchor the room with real decision-makers — not just spectacle.
 
-梳理 C2 Montréal 在 **蒙特利尔港大码头（Grand Quay）** 举办的第 13 届官方议程公告，以及魁北克省政府在 **2025 年 5 月** 为其第 14 届大会提供的公共资助通告，可以看到它为何长期被全球会展与创意科技行业当作范本。
+*Primary sources & official video: [CNW / C2 International Inc. — 13th Edition Programming](https://www.newswire.ca/fr/news-releases/a-dynamic-lineup-for-the-13th-edition-of-c2-montreal-867192946.html), [CNW / Government of Quebec — May 2025 Funding](https://www.newswire.ca/fr/news-releases/festivals-et-evenements-de-la-saison-printaniere-2025-plus-de-1-3-m-a-c2-montreal-866256541.html), and [C2 Montréal Official YouTube](https://www.youtube.com/watch?v=3NlqmiweF_0).*`,
+      zh: `先坦白我自己的职业偏见：只要一场商业大会主打“沉浸式体验”，我作为工程师的第一反应通常是——制作预算是不是把内容干货给吃掉了？我们都听过太多灯光炫酷、听完二十分钟热血沸腾、散场却一条可执行建议都没带走的演讲。
 
-## 规模、赛制与商业转化设计
+所以我去翻 **C2 Montréal** 的官方视频、梳理它在 **蒙特利尔港大码头（Grand Quay）** 举办的第 13 届议程以及魁北克省政府 **2025 年 5 月** 第 14 届资助公告时，本来是抱着挑刺心态去的。结果看完反而生出了几分敬意：这家 2012 年与 **太阳马戏团（Cirque du Soleil）** 联合创办的峰会，表面上是创意秀场，骨子里却做了一套非常克制的商业转化机制，精准修补了传统科技峰会最大的硬伤。
 
-据 C2 International Inc. 披露，C2 Montréal 在三天会期内汇聚了来自 **60 多个国家、30 多个行业的逾 5,000 名参会者**，由 **超过 100 位国际专家** 呈现 **40 余场主题演讲、实验室工作坊、辅导课、大师班与 Braindate 一对一议题社交**。
+![蒙特利尔港大码头 Grand Quai du Port de Montréal 外景，C2 Montréal 举办地](/blog/c2-montreal-creative-tech-ai-commerce-summit/grand-quai-montreal.jpg)
 
-主办方统计，**每四位参会者中就有一位** 通过大会期间发起的对话获得了新增商业机会。C2 并不把人脉连接留给走廊里的偶遇，而是用小组实验与精准议题配对把“高质量对话”写进核心议程。
+*圣劳伦斯河畔的蒙特利尔港大码头（Grand Quai du Port de Montréal），C2 Montréal 举办地。摄影：Jean Gagnon，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，来源：Wikimedia Commons。*
 
-## 当创意舞台切入硬核产业与 AI 商业命题
+## 赛制拆解：用系统设计替代“走廊撞大运”
 
-从科技报道视角看，C2 Montréal 的独特之处在于其合作伙伴与议题跨度极广。第 13 届合作机构同时涵盖 **Mila（魁北克人工智能研究所）**、**庞巴迪（Bombardier）**、**AtkinsRéalis**、**BRP**、**加拿大鲍尔集团（Power Corporation of Canada）**、**毕马威（KPMG）**、**Fasken**、**太阳马戏团**、**克里族自治政府（Cree Nation Government）** 以及魁北克省和蒙特利尔市政府。
+据 C2 International Inc. 披露，C2 Montréal 在三天里汇聚来自 **60 多个国家、30 多个行业的逾 5,000 名参会者**，由 **100 余位国际专家** 带来 **40 多场演讲、实验室工作坊、辅导课、大师班与 Braindate 议题配对**。
 
-大会将三天议程拆解为 **体验与沉浸（Experiential & Immersive）**、**可持续与创新（Sustainability & Innovation）** 和 **AI 与商业（AI & Commerce）** 三大主线，把创意总监、航空制造 CEO、原住民领袖与 AI 伦理实验室放进同一场域：
+最让我停下来多看两眼的数据是转化率：主办方称 **每四位参会者中就有一位** 通过大会发起的对话获得了新增商业机会。原因并不神秘——它不把社交留给茶歇时的尴尬寒暄，而是把人脉对接拆成明确议题的 Braindate 和小组工作坊。站在做软件系统的角度，把“低效社交”当成结构化匹配问题来解，比多请两位名人演讲聪明得多。
 
-- **能源转型与治理权：** 克里族大酋长 **Mandy Gull-Masty** 与可再生能源战略负责人同台，直面清洁能源转型中的决策权、原住民合作与社会影响。
-- **传统工业巨头重塑：** 庞巴迪总裁兼 CEO **Éric Martel** 及高管团队拆解传统制造业在全球市场重构品牌与战略定位的经验。
-- **认知技术与 AI 伦理：** 围绕人工智能、新兴技术伦理、隐私与自我决定权的互动舞台和小组实验室，推动企业管理者超越浅层 AI 焦虑。
-- **循环建筑与体验媒体：** 汇聚循环建筑师（Rotor、BC architects）以及来自 Netflix、Snapchat 与 NASA 喷气推进实验室（JPL）的跨界创作者。
+## 创意舞台底下的硬核跨界密度
 
-## 公共资本为何持续背书创意科技峰会
+真正打消我顾虑的是第 13 届大码头上的合作名单：除了太阳马戏团，**Mila（魁北克人工智能研究所）** 直接与 **庞巴迪（Bombardier）**、**AtkinsRéalis**、**BRP**、**加拿大鲍尔集团**、**毕马威（KPMG）**、**Fasken** 以及 **克里族自治政府（Cree Nation Government）** 同场共建。
 
-**2025 年 5 月**，在蒙特利尔港大码头举办的第 14 届 C2 Montréal 期间，魁北克省文化与通讯部长 **Mathieu Lacombe** 宣布省政府向大会拨款 **134.95 万加元（$1,349,500）**，将其定位为推动魁北克文化创意与创新企业走向国际市场的旗舰平台。
+围绕 **体验与沉浸**、**可持续与创新**、**AI 与商业** 三条主线，大会把极少同框的决策者撞在了一起：克里族大酋长 **Mandy Gull-Masty** 讨论能源转型决策权；庞巴迪 CEO **Éric Martel** 拆解传统航空制造的重塑；AI 伦理与认知技术小组实验室直面隐私与治理；循环建筑师与 Netflix、Snapchat、NASA 喷气推进实验室（JPL）的创作者同馆交流。**2025 年 5 月**，魁北克省文化与通讯部长 **Mathieu Lacombe** 也在第 14 届期间宣布提供 **134.95 万加元（$1,349,500）** 省级资助，将其定位为魁北克创意与科技企业走向国际市场的出口引擎。
 
-## 对新一代科技峰会建设者的三点启示
+## 我的个人看法：纯技术峰会一直忽略的一课
 
-即使在全球大型会展普遍面临成本上升与差旅预算趋紧的背景下，C2 Montréal 的实践依然留下了三条经得起检验的经验：
+把从温哥华到蒙特利尔的几场加拿大旗舰峰会放在一起看，我觉得 C2 Montréal 活过十多年依然能打，给所有办会和参会的人留下了三条很实在的启示：
 
-1. **跨学科碰撞优于封闭式垂直赛道。** 让 Mila 的 AI 研究者与航空制造、清洁能源、数字媒体同场对话，更容易撞出单一开发者大会看不见的商业落地场景。
-2. **参与式设计显著提升留存与转化。** 小组实验室、教练工作坊与结构化 Braindate 把被动听众转化为共同解题的参与者。
-3. **政企协同决定旗舰峰会的长期生命力。** 正如 PacifiCan 支持 Web Summit Vancouver、ISED 锚定 ALL IN，魁北克省 135 万加元的资助背后是清晰的产业共识：世界级峰会本身就是本地创意与科技人才的出海引擎。`,
+- **同温层最容易扼杀真实商业洞察。** 纯开发者大会适合聊 API 设计，但很难让你听到航空制造 CEO、原住民能源领袖或内容工作室真正愿意掏钱解决的痛点。把 Mila 的 AI 研究者放进产业高管的工作坊，才能撞出真正的落地需求。
+- **单向排排坐已经过时了。** 现在没人愿意跨洲飞一趟，只为了坐在礼堂里听一场回家可以在 YouTube 上 1.5 倍速看完的圆桌。工作坊和精准议题配对，才是让人专程到场的理由。
+- **创意包装只有在真实买家托底时才成立。** C2 能把太阳马戏团式的舞台做成商业品牌，靠的是大企业与公共资本（如魁北克 135 万加元背书）把真正握有预算的决策者留在场内，而不是为了炫技而炫技。`,
     },
   },
   {
