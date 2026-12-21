@@ -97,22 +97,31 @@ export function BlogPostClient({ post, locale }: BlogPostClientProps) {
 
             {/* Video embed */}
             {post.youtubeId && (
-              <motion.div
-                className="mt-8 rounded-xl overflow-hidden border border-neutral-200 dark:border-dark-border bg-black"
-                style={{ aspectRatio: "16 / 9" }}
+              <motion.figure
+                className="mt-8 mb-8"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.15 }}
               >
-                <iframe
-                  className="w-full h-full"
-                  src={`https://www.youtube.com/embed/${post.youtubeId}`}
-                  title={title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  loading="lazy"
-                />
-              </motion.div>
+                <div
+                  className="rounded-xl overflow-hidden border border-neutral-200 dark:border-dark-border bg-black"
+                  style={{ aspectRatio: "16 / 9" }}
+                >
+                  <iframe
+                    className="w-full h-full"
+                    src={`https://www.youtube-nocookie.com/embed/${post.youtubeId}`}
+                    title={post.videoCaption ? post.videoCaption[locale] : title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+                {post.videoCaption && (
+                  <figcaption className="mt-2.5 text-sm text-neutral-500 dark:text-neutral-400">
+                    {post.videoCaption[locale]}
+                  </figcaption>
+                )}
+              </motion.figure>
             )}
 
             {/* Article Content */}
