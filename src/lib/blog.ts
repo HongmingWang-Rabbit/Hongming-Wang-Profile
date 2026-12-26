@@ -16,6 +16,238 @@ export interface BlogPost {
 // Blog post registry — add new posts here
 export const blogPosts: BlogPost[] = [
   {
+    slug: "five-ai-agent-orchestrators-ranked",
+    date: "2026-12-26",
+    readingTime: { en: 8, zh: 8 },
+    tags: ["AI Agents", "Claude Code", "Codex", "Developer Tools", "Multi-Agent"],
+    coverImage: "/blog/five-ai-agent-orchestrators-ranked/cover.png",
+    youtubeId: "leQ-QuNWLQQ",
+    videoCaption: {
+      en: "Full 8-minute walkthrough: 48 hours testing Orca, Herdr, T3 Code, Mira, and AgentsRoom across real production repos, remote SSH boxes, and mobile workflows.",
+      zh: "完整 8 分钟实测视频：48 小时在真实生产仓库、远程 SSH 服务器与移动端工作流中深度评测 Orca、Herdr、T3 Code、Mira 与 AgentsRoom。",
+    },
+    title: {
+      en: "I Tested 5 AI Agent Workspaces on Real Repos (Ranked #5 to #1)",
+      zh: "实测 5 款多智能体 AI 编排工具：从 #5 到 #1 的真实工程排名",
+    },
+    subtitle: {
+      en: "Once you run Claude Code, Codex, and Antigravity across multiple repositories, remote machines, and your phone, terminal tabs break down fast. Here is what happened when I put Orca, Herdr, T3 Code, Mira, and AgentsRoom through 48 hours of real workloads.",
+      zh: "当你同时在多个代码库、远程服务器和手机端并行跑 Claude Code、Codex 与 Antigravity 时，纯终端标签页很快就会失控。我用 48 小时把 Orca、Herdr、T3 Code、Mira 和 AgentsRoom 放进真实项目里硬测了一遍，这是从第 5 到第 1 的完整复盘。",
+    },
+    content: {
+      en: `If you run Claude Code, Codex, and Antigravity across multiple repositories, remote SSH boxes, and your phone, terminal tabs stop scaling very quickly. You lose track of which agent is blocked waiting for approval, which branch needs a code review, and how much quota is left across providers.
+
+So instead of reading landing pages or running toy hello-world demos, I spent 48 hours putting five cross-provider AI agent workspaces through real production workloads: **Orca**, **Herdr**, **T3 Code**, **Mira**, and **AgentsRoom**. Every test ran on actual engineering repos, multi-machine SSH infrastructure, and live marketing deliverables.
+
+Here is what I ran on each tool first, followed by my ranking from #5 to #1.
+
+## Part 1: What I Actually Built and Tested
+
+### 1. Orca: Multi-Layer Nesting & Isolated Git Worktrees
+
+I turned on Orca's Orchestration skill, which supports up to four levels of nested parent-child worker agents, and pointed a top-level Claude orchestrator at a real architecture master plan.
+
+It immediately spun up five child agents in parallel: four Antigravity workers drafting shared interfaces and one Codex reviewer auditing the architecture simultaneously in isolated git worktrees. Because each worker operates on its own worktree branch, parallel edits stay clean without clobbering the main checkout. I also paired Orca's mobile app to track live terminal runs and approvals away from my desk.
+
+![Orca running parallel Codex and Antigravity child agents across isolated git worktrees](/blog/five-ai-agent-orchestrators-ranked/orca-swarm.jpg)
+
+*Orca coordinating a Codex architecture reviewer alongside parallel Antigravity workers in isolated worktrees.*
+
+### 2. Herdr: 3-Machine SSH & Agent-Rewritten Custom UI
+
+Next, I wired my remote Linux nodes (\`tc1\` and \`tc2\`) into Herdr over SSH alongside my local Windows workstation, giving me a single workspace across three machines.
+
+Herdr's standout trick is that agents can rewrite the workspace UI itself on the fly. I asked Antigravity to reskin Herdr into a custom Enter OS layout, then had it build a live Warcraft-style interactive campus map where each agent shows up as a clickable unit roaming between buildings. From there I spawned two Claude Code panes and tested Herdr's inter-agent messaging by piping text between PTYs via its \`hc\` CLI.
+
+![Herdr live custom UI rebuilt by an agent into an interactive Warcraft-style Enter OS campus map](/blog/five-ai-agent-orchestrators-ranked/herdr-custom-ui.jpg)
+
+*Herdr after Antigravity rewrote its UI live into an interactive multi-node Enter OS campus view.*
+
+### 3. T3 Code: Fast Cross-Provider Thread Workbench
+
+T3 Code is an MIT-licensed open-source workbench focused on speed and clean thread management across Claude, Codex, and Gemini models. I asked it to build an interactive synthesizer web app (\`ETHER-9\`) and wire a cross-agent workflow between Claude Opus and Codex.
+
+During that stress test, I caught an important orchestration edge case: when the coordinator checked status, it read the sibling thread history directly rather than completing a clean structured request-response handoff. That single moment clarified where T3 Code shines and where its boundaries sit.
+
+### 4. Mira: Visual Team Graph & Best-in-Class Mobile UX
+
+Mira stood out the moment I opened it. Instead of a wall of raw terminals, you configure specialized assistants (Content Lead, Ads Optimizer, Product Builder, Support, Finance) in a clean visual graph and set a shared goal.
+
+In one real run on a restaurant client workflow, Mira's team researched 22 local venues, audited ad budgets, drafted nine LinkedIn posts, and helped coordinate three edited 9:16 bilingual promo clips. On iPhone, Mira's mobile app felt genuinely native and effortless to read while walking around.
+
+![Mira visual assistant graph showing who delegates to whom across specialized roles](/blog/five-ai-agent-orchestrators-ranked/mira-graph.jpg)
+
+*Mira's visual delegation graph mapping how specialized assistants hand off work.*
+
+### 5. AgentsRoom: Multi-Project Open Space & Hands-Free Voice
+
+Finally, I moved a real multi-repo slate into AgentsRoom. I pointed its Personal Assistant at an older novel-writing project (\`PlotEngine\`) to propose a structured engineering team, then opened **Open Space**, its cross-project Kanban command center.
+
+Across seven active repositories and 15 live agents simultaneously running Claude, Codex, Antigravity, and Grok, Open Space organized every session into clear columns (*Needs you*, *To review*, *Working*, *Waiting on an agent*, *Available*) with live provider quota rings along the top bar. I then stepped away from my keyboard and directed tasks from my phone using AgentsRoom's built-in voice dictation.
+
+![AgentsRoom Open Space Kanban view coordinating 15 live agents across 7 active repositories](/blog/five-ai-agent-orchestrators-ranked/agentsroom-openspace.jpg)
+
+*AgentsRoom Open Space tracking 15 live agents across 7 active repos with real-time CLI provider quota rings.*
+
+---
+
+## Part 2: The Ranking (#5 to #1)
+
+| Rank | Workspace | License / Model | Strongest Advantage | Main Trade-Off |
+| --- | --- | --- | --- | --- |
+| **#5** | **T3 Code** | MIT Open Source | Fast, uncluttered cross-model threads | Too simple for multi-project orchestration |
+| **#4** | **Herdr** | Apache 2.0 (Rust) | Self-modifying UI & multi-machine SSH | Thin PTY pane-piping inter-agent comms |
+| **#3** | **Mira** | Freemium Collab | Best mobile UI/UX & team PC sharing | Flat orchestration; no per-project boards |
+| **#2** | **Orca** | MIT Open Source | Deep 4-level nesting & git worktrees | Denser, less intuitive day-to-day UI/UX |
+| **#1** | **AgentsRoom** | Direct CLI / Multi-Provider | Multi-project Open Space, direct CLI & voice | Rougher visual polish & denser mobile layout |
+
+### #5 — T3 Code
+
+T3 Code gets the fundamentals right. It is MIT open source, lightweight, fast, and gives you a clean thread interface across model providers without ceremony. If you want a minimal local layer to stack alongside your existing editor, it earns its spot.
+
+It finishes fifth simply because it stays thread-centric. Once you need multi-project boards, structured inter-agent reviews, or coordinated swarms across repositories, it is too minimal out of the box.
+
+### #4 — Herdr
+
+Herdr was easily the most fun app I touched all week. Built on an Apache 2.0 Rust core, letting your own agents rewrite and publish live custom layouts is a genuinely creative superpower, and its multi-machine SSH setup worked smoothly across \`tc1\` and \`tc2\`.
+
+What holds Herdr back from serious multi-agent operations is its communication layer. Piping raw text between terminal panes works fine for solo one-person-company builds and weekend side projects, but it lacks the structured mailbox, review states, and ticket coordination needed for heavy parallel engineering.
+
+### #3 — Mira
+
+Credit where it is due: nobody else in this group comes close to Mira's mobile design. The iOS experience is clean, fast, and readable without squinting, and Mira excels at letting teammates share a host PC and collaborate with agents inside a Slack-like space.
+
+Where Mira hits a ceiling for my workflow is orchestration depth and project isolation. Everything lives inside workspace folders with a relatively flat chief-of-staff delegation loop rather than true per-project Kanban boards, review gates, and repo-level agent rosters. When you juggle five or ten production repos, that missing per-project structure becomes friction every day.
+
+### #2 — Orca
+
+Orca came very close to taking first place. It is MIT open source, fulfills almost every serious engineering requirement, and offers the strongest multi-layer parent-child orchestration of the entire group. Being able to nest orchestrators four levels deep while isolating every worker inside its own git worktree makes Orca capable of running genuinely complex software organizations.
+
+Its only real weakness is day-to-day UI/UX clarity. Navigating dense nested terminals and worktree states takes more cognitive effort than it should when you just want an instant pulse check across all active repos.
+
+### #1 — AgentsRoom (My Daily Driver)
+
+AgentsRoom takes the #1 spot because it covers nearly every operational problem I actually hit running parallel AI teams.
+
+To be upfront about the minor trade-offs first: its default UI color palette and agent avatars look rougher than Mira's, and the mobile layout is denser and harder to skim on a small screen. I can live with both because the core engineering primitives are dialed in:
+
+1. **Multi-project Open Space:** Seeing 15 agents across 7 repos grouped by *Needs you* vs. *To review* vs. *Working* eliminates tab-hunting completely.
+2. **Accurate hands-free voice dictation:** Talking to my active agents from my phone while walking or grabbing coffee actually works reliably, freeing my hands without slowing down throughput.
+3. **Direct local CLI/PTY connection:** Because AgentsRoom drives your real local CLIs (Claude Code, Codex, Antigravity, Grok) directly rather than trapping you inside a proprietary API wrapper, you keep full flexibility over tools, MCP servers, local environments, and provider quotas.
+
+## The Honest Benchmark
+
+At the end of the day, the most honest benchmark for a developer tool is not a feature matrix. It is which app stays open on your desktop a week later. Right now, AgentsRoom is the one actively running my production repositories, with Orca as my top open-source pick whenever I need deep multi-layer worktree nesting.
+
+If you are coordinating parallel coding agents across multiple projects, what workspace are you running right now?`,
+      zh: `当你开始在多个代码库、远程 SSH 服务器和手机之间同时跑 Claude Code、Codex 和 Antigravity 时，传统的终端多标签页很快就会失控。你根本分不清哪个 agent 卡在等你确认、哪个分支正等着 Code Review、以及各个 CLI 供应商还剩多少额度。
+
+所以我没有看官网宣传页，也没有拿 Hello World 玩具项目走过场，而是花了 48 小时，把 **Orca**、**Herdr**、**T3 Code**、**Mira** 和 **AgentsRoom** 这五款跨平台、跨模型的多智能体编排工具，全部丢进真实生产仓库、多机 SSH 集群和实战内容交付流程里硬测了一遍。
+
+下面先还原我在每款工具上真实跑过的工作流，再给出从 #5 到 #1 的最终排名。
+
+## 第一部分：真实项目实战记录
+
+### 1. Orca：多层父子嵌套与 Git Worktree 隔离
+
+我打开了 Orca 的 Orchestration 技能（支持最高 4 层父子 Worker 嵌套），把一份真实的架构主方案交给了顶层 Claude 编排器。
+
+它立刻并行拉起了 5 个子 agent：4 个 Antigravity Worker 分头起草共享接口契约，同时 1 个 Codex Reviewer 在独立的 Git Worktree 分支里同步审查架构缺陷。因为每个 Worker 都在隔离的 Worktree 中运行，并行修改完全不会污染主目录。我还连上了 Orca 手机端，在离开电脑时实时盯终端日志并处理审批。
+
+![Orca 在独立 Git Worktree 中并行调度 Codex 审查与 Antigravity 子智能体](/blog/five-ai-agent-orchestrators-ranked/orca-swarm.jpg)
+
+*Orca 同时调度 Codex 架构审查者与多个 Antigravity 子智能体在隔离的 Worktree 中并行推进。*
+
+### 2. Herdr：三机 SSH 联动与可自我改写的自定义 UI
+
+接着我把远程 Linux 节点 \`tc1\` 和 \`tc2\` 通过 SSH 接进了 Herdr，和本地 Windows 工作站组成三机统一工作台。
+
+Herdr 最抓人眼球的能力是让 agent 实时重写工作台自身的 UI。我先让 Antigravity 把界面换肤成 Enter OS 风格，接着又让它直接做了一张魔兽争霸风格的可交互园区地图，每个运行中的 agent 都化身成在建筑间走动的像素小人。随后我开了两个 Claude Code 终端窗格，通过它的 \`hc\` 命令行工具实测了窗格之间的跨 agent 传话。
+
+![Agent 实时将 Herdr 界面重绘为魔兽风格 Enter OS 园区地图](/blog/five-ai-agent-orchestrators-ranked/herdr-custom-ui.jpg)
+
+*Antigravity 实时改写 Herdr UI 后生成的魔兽风多节点园区视图。*
+
+### 3. T3 Code：轻量级跨模型线程工作台
+
+T3 Code 是一款 MIT 开源的轻量级工作台，主打在 Claude、Codex 和 Gemini 之间快速切换与清晰对话。我让它从零构建了一个交互式合成器网页应用（\`ETHER-9\`），并测试了 Claude Opus 与 Codex 之间的跨线程协作。
+
+在这次压力测试中，我抓到了一个很真实的边界情况：协调者在检查进度时，是通过直接读取兄弟线程历史记录来凑结果，而不是完成一次干净的结构化请求-回执交接。这一幕直接暴露了它最适合的场景和能力上限。
+
+### 4. Mira：可视化团队拓扑与全场最佳移动端 UX
+
+打开 Mira 的第一眼就能感受到设计水准的差距。它没有把一堆黑框终端直接糊在你脸上，而是用一张清晰的可视化协作图配置不同角色的助手（内容负责人、投放优化、产品研发、客服、财务），统一围绕一个目标协同推进。
+
+在一次真实的餐饮客户营销实战中，Mira 团队自动调研了 22 家本地门店、审计了投放预算、起草了 9 篇 LinkedIn 贴文，并配合推进了 3 条 9:16 双语短视频。切到 iPhone 端时，Mira 的移动端体验极其顺手，干净易读，在外面走路也能轻松操作。
+
+![Mira 可视化多助手委派关系图](/blog/five-ai-agent-orchestrators-ranked/mira-graph.jpg)
+
+*Mira 的可视化委派图谱，清晰呈现不同角色助手之间的任务流转。*
+
+### 5. AgentsRoom：多项目 Open Space 看板与免提语音指令
+
+最后我把一整套真实的多仓库任务搬进了 AgentsRoom。先让它的个人助理分析一个老的小说创作项目（\`PlotEngine\`）并组建工程团队，随后打开了跨项目总控台 **Open Space**。
+
+在 7 个活跃仓库、15 个在线 agent 同时跑 Claude、Codex、Antigravity 和 Grok 的高压状态下，Open Space 把每个会话清晰归类进 *Needs you*、*To review*、*Working*、*Waiting on an agent* 和 *Available* 五列，顶部实时显示各家 CLI 的额度环。离开电脑后，我直接用 AgentsRoom 手机端内置的语音转写下发指令，全程免提推进项目。
+
+![AgentsRoom Open Space 看板同时调度 7 个仓库与 15 个在线智能体](/blog/five-ai-agent-orchestrators-ranked/agentsroom-openspace.jpg)
+
+*AgentsRoom Open Space 同时管理 7 个真实代码库和 15 个在线智能体，顶部实时监控 4 家 CLI 额度。*
+
+---
+
+## 第二部分：从 #5 到 #1 最终排名
+
+| 排名 | 工具 | 开源/协议 | 最大亮点 | 核心短板 |
+| --- | --- | --- | --- | --- |
+| **#5** | **T3 Code** | MIT 开源 | 极简轻量、跨模型线程清爽 | 过于简单，缺乏多项目编排能力 |
+| **#4** | **Herdr** | Apache 2.0 (Rust) | 可让 AI 实时魔改 UI、多机 SSH | 窗格文本管道式通信偏弱 |
+| **#3** | **Mira** | 免费增值协作 | 移动端 UI/UX 断层第一、团队共享电脑 | 编排扁平、缺少按项目隔离的看板 |
+| **#2** | **Orca** | MIT 开源桌面端 | 最强 4 层父子嵌套与 Git Worktree 隔离 | 日常 UI/UX 偏密、上手不够直观 |
+| **#1** | **AgentsRoom** | 直连本地 CLI | 多项目 Open Space、直连 CLI、高准确度语音 | 配色头像不够精致、手机排版偏紧凑 |
+
+### #5 — T3 Code
+
+T3 Code 把基本功做得很干净：MIT 开源、轻量敏捷、跨模型切线程毫无负担。如果你只是想在现有开发流之上叠加一层极简的多模型管理界面，它很顺手。
+
+排在第五的原因也很直接——它本质上仍以单线程对话为中心，面对多仓库并行、结构化代码评审与复杂编排时显得过于单薄。
+
+### #4 — Herdr
+
+Herdr 绝对是这一周玩起来最有趣的产品。基于 Apache 2.0 的 Rust 内核，允许智能体自己改写并发布自定义 UI 非常有想象力，多机 SSH 接入 \`tc1\` 与 \`tc2\` 也非常丝滑。
+
+真正拖累它进入主力生产环境的，是智能体之间的通信层。靠命令行往终端窗格里塞文本，做一人公司（OPC）或 Vibe Coding 副业项目完全够用，但支撑不了需要严谨状态流转与评审闭环的复杂工程团队。
+
+### #3 — Mira
+
+先给 Mira 应得的掌声：在移动端设计上，这次评测里没有任何对手能和它一战。iPhone 端清爽直观，而且非常适合把你的电脑和智能体共享给团队成员一起协作，用起来很像面向人机协同的 Slack 或强化版 Grok Bots。
+
+但对多项目工程团队而言，它的两个短板同样明显：编排能力偏扁平，且只有工作区文件夹概念，没有真正按代码库隔离的多项目看板。当你手上同时挂着七八个生产仓库时，缺少按项目维度的状态管理每天都会带来额外摩擦。
+
+### #2 — Orca
+
+Orca 离第一名只有一步之遥。它几乎满足了我对多智能体工程编排的全部硬核需求，而且是全场唯一把多层父子嵌套（最高 4 层）与独立 Git Worktree 隔离做到极致的 MIT 开源方案，完全有能力支撑复杂组织级的研发运转。
+
+唯一的扣分项在于日常交互体验不够直观，面对层层嵌套的终端和工作树，想在几秒内扫清所有项目的全局进度仍然有点费劲。
+
+### #1 — AgentsRoom（我的主力日常工具）
+
+AgentsRoom 拿下第一名，是因为它几乎把我在真实多智能体开发里踩过的所有坑都补齐了。
+
+先说清楚两个我可以接受的小毛病：默认界面配色和智能体头像不如 Mira 精致，手机端信息密度也偏高、小屏阅读稍显吃力。但它的三大核心优势直接拉开了身位：
+
+1. **多项目 Open Space 全局看板**：7 个仓库、15 个在线智能体按「需要你」「待评审」「运行中」自动分层，彻底告别切标签找窗口。
+2. **高准确度手机语音转写**：离开工位时直接口述指令即可调度项目，真正解放双手，不打断工程节奏。
+3. **直连本地 CLI / PTY**：不被封闭 API 壳子绑死，直接驱动你本机的 Claude Code、Codex、Antigravity 与 Grok CLI，本地工具链、MCP 服务与额度配置保留最高自由度。
+
+## 最诚实的评分标准
+
+说到底，评测一款开发者工具最诚实的指标从来不是参数对比表，而是一周之后你的电脑上依然常开着哪一个。对我来说，今天真正在背后同时跑满多个生产项目的，就是 AgentsRoom；而在需要极致开源、深层父子工作树编排的场景下，Orca 是我的首选备选。
+
+你现在是用什么工作台来同时调度多个编程智能体的？欢迎在评论区聊聊你的配置。`,
+    },
+  },
+  {
     slug: "web-summit-vancouver-north-american-tech-shift",
     date: "2026-12-20",
     readingTime: { en: 8, zh: 8 },
