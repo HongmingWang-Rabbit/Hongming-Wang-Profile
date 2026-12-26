@@ -23,6 +23,20 @@ export const mediaChannelUrl = "https://www.youtube.com/@HongmingWang-tech";
 // title/description.
 export const mediaItems: MediaItem[] = [
   {
+    id: "leQ-QuNWLQQ",
+    date: "2026-12-26",
+    tags: ["AI Agents", "Claude Code", "Codex", "Developer Tools"],
+    title: {
+      en: "I Tested 5 AI Agent Workspaces on Real Repos (Ranked #5 to #1)",
+      zh: "实测 5 款多智能体 AI 编排工具：从 #5 到 #1 的真实工程排名",
+    },
+    description: {
+      en: "48 hours testing Orca, Herdr, T3 Code, Mira, and AgentsRoom across real production repositories, remote SSH nodes, and mobile workflows — ranked from #5 to #1.",
+      zh: "48 小时把 Orca、Herdr、T3 Code、Mira 和 AgentsRoom 放进真实代码库、远程 SSH 服务器与移动端工作流硬测一遍，从 #5 到 #1 深度复盘。",
+    },
+  },
+
+  {
     id: "JDXL3jpUmkE",
     date: "2026-06-11",
     tags: ["AI", "Entrepreneurship", "Business"],
